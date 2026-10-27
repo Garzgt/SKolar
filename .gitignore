@@ -33,6 +33,9 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# secrets accidentally dropped into the project root
+backup_codes*.csv
+
 # vercel
 .vercel
 
