@@ -1,0 +1,141 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+}
+
+.icon,
+.iconSuccess {
+  width: 3.5rem;
+  height: 3.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+  animation: scaleIn 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.icon {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+.iconSuccess {
+  background: var(--success-light);
+  color: var(--success);
+  font-weight: 700;
+}
+
+.heading {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 0.1rem;
+}
+
+.subtext {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.subtext strong {
+  color: var(--text);
+}
+
+.form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.error {
+  font-size: 0.88rem;
+  color: var(--danger);
+  background: var(--danger-light);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  animation: fadeIn 200ms ease both;
+}
+
+.warning {
+  font-size: 0.88rem;
+  color: var(--warning);
+  background: var(--warning-light);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  animation: fadeIn 200ms ease both;
+}
+
+.codeInput {
+  width: 100%;
+  padding: 0.85rem 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.codeInput:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.resendText {
+  margin-top: 1.5rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.resendButton {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.resendButton:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.resendButton:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

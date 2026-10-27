@@ -42,3 +42,5 @@ backup_codes*.csv
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel

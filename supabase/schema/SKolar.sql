@@ -4,7 +4,6 @@
 CREATE TABLE public.profiles (
   id uuid NOT NULL,
   role text NOT NULL DEFAULT 'applicant'::text CHECK (role = ANY (ARRAY['applicant'::text, 'super_admin'::text])),
-  full_name text,
   birthdate date,
   sex text,
   address text,
@@ -13,6 +12,9 @@ CREATE TABLE public.profiles (
   guardian_name text,
   guardian_contact text,
   created_at timestamp with time zone NOT NULL DEFAULT now(),
+  first_name text,
+  middle_name text,
+  last_name text,
   CONSTRAINT profiles_pkey PRIMARY KEY (id),
   CONSTRAINT profiles_id_fkey FOREIGN KEY (id) REFERENCES auth.users(id)
 );
@@ -108,4 +110,14 @@ CREATE TABLE public.audit_logs (
   created_at timestamp with time zone NOT NULL DEFAULT now(),
   CONSTRAINT audit_logs_pkey PRIMARY KEY (id),
   CONSTRAINT audit_logs_actor_id_fkey FOREIGN KEY (actor_id) REFERENCES public.profiles(id)
+);
+CREATE TABLE public.email_verification_codes (
+  id uuid NOT NULL DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL,
+  email text NOT NULL,
+  code text NOT NULL,
+  expires_at timestamp with time zone NOT NULL,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT email_verification_codes_pkey PRIMARY KEY (id),
+  CONSTRAINT email_verification_codes_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id)
 );

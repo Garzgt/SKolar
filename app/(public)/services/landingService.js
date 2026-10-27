@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { createClient } from "@/shared/lib/supabase/server";
 import { PERIOD_STATUS } from "@/shared/lib/constants";
 
@@ -95,6 +96,10 @@ async function buildStatusBanner(supabase, period) {
 }
 
 export async function getLandingPageData() {
+  // Tells Next.js this data is genuinely request-time dependent (it reads
+  // today's date), not a value that could be cached/prerendered.
+  await connection();
+
   const supabase = await createClient();
 
   const [{ data: periods }, { data: announcements }] = await Promise.all([
