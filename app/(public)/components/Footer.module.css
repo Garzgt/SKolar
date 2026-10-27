@@ -1,0 +1,27 @@
+.footer {
+  background: var(--primary);
+  padding: 2.5rem 1.5rem;
+  margin-top: auto;
+}
+
+.inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.details p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+
+.copy {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.78rem;
+  margin-top: 0.5rem;
+}
