@@ -38,6 +38,7 @@ async function buildStatusBanner(supabase, period) {
       status: PERIOD_STATUS.CLOSED,
       text: "No scholarship period has been announced yet. Watch for the next announcement.",
       slotsLeft: 0,
+      slotsTotal: 0,
       applyEnabled: false,
     };
   }
@@ -57,6 +58,7 @@ async function buildStatusBanner(supabase, period) {
       status: PERIOD_STATUS.UPCOMING,
       text: `Applications open on ${formatDate(period.open_date)}.`,
       slotsLeft,
+      slotsTotal: period.slots,
       applyEnabled: false,
     };
   }
@@ -66,6 +68,7 @@ async function buildStatusBanner(supabase, period) {
       status: PERIOD_STATUS.CLOSED,
       text: "Applications are closed. Watch for the next announcement.",
       slotsLeft,
+      slotsTotal: period.slots,
       applyEnabled: false,
     };
   }
@@ -75,6 +78,7 @@ async function buildStatusBanner(supabase, period) {
       status: PERIOD_STATUS.SLOTS_FULL,
       text: "All slots have been filled.",
       slotsLeft: 0,
+      slotsTotal: period.slots,
       applyEnabled: false,
     };
   }
@@ -85,6 +89,7 @@ async function buildStatusBanner(supabase, period) {
       period.close_date
     )}. ${slotsLeft} of ${period.slots} slots left.`,
     slotsLeft,
+    slotsTotal: period.slots,
     applyEnabled: true,
   };
 }

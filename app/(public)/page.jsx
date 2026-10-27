@@ -6,6 +6,7 @@ import HowToApply from "./components/HowToApply";
 import AnnouncementsSection from "./components/AnnouncementsSection";
 import FaqSection from "./components/FaqSection";
 import Footer from "./components/Footer";
+import Reveal from "@/shared/components/Reveal";
 import { getLandingPageData } from "./services/landingService";
 
 // Slots left and the open/closed status change on every approval and every
@@ -20,11 +21,21 @@ export default async function LandingPage() {
       <Navbar />
       <main>
         <HeroSection banner={banner} />
-        <EligibilitySection period={period} />
-        <RequirementsChecklist period={period} />
-        <HowToApply />
-        <AnnouncementsSection announcements={announcements} />
-        <FaqSection />
+        <Reveal>
+          <EligibilitySection period={period} />
+        </Reveal>
+        <Reveal>
+          <RequirementsChecklist period={period} />
+        </Reveal>
+        <Reveal>
+          <HowToApply />
+        </Reveal>
+        <Reveal>
+          <AnnouncementsSection announcements={announcements} />
+        </Reveal>
+        <Reveal>
+          <FaqSection />
+        </Reveal>
       </main>
       <Footer />
     </>

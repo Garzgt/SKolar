@@ -43,6 +43,7 @@
 }
 
 .cardHighlight {
+  grid-column: 1 / -1;
   border-color: var(--warning);
   background: var(--warning-light);
 }
