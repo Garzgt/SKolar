@@ -1,0 +1,176 @@
+.wrap {
+  max-width: 720px;
+  animation: fadeIn 400ms ease both;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 720px) minmax(260px, 320px);
+  gap: 2rem;
+  align-items: stretch;
+  animation: fadeIn 400ms ease both;
+}
+
+.formColumn {
+  min-width: 0;
+}
+
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: minmax(0, 720px);
+  }
+}
+
+.heading {
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin-bottom: 0.35rem;
+}
+
+.subtext {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 1.75rem;
+}
+
+.serverError {
+  font-size: 0.88rem;
+  color: var(--danger);
+  background: var(--danger-light);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.closedWrap {
+  animation: fadeIn 400ms ease both;
+}
+
+.closedCard {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  margin-top: 1rem;
+}
+
+.closedIcon {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  animation: scaleIn 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.closedIcon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.closedHeading {
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+
+.closedText {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-top: 0.15rem;
+}
+
+.closedHint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.4rem;
+}
+
+.closedHint a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 3rem 2rem;
+}
+
+.successIcon {
+  width: 3.5rem;
+  height: 3.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--success-light);
+  color: var(--success);
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  animation: scaleIn 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.success .heading {
+  margin-bottom: 0.1rem;
+}
+
+.success .subtext {
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 520px) {
+  .closedCard {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

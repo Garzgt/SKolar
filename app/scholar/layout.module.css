@@ -1,0 +1,28 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem 2.5rem;
+}
+
+@media (max-width: 880px) {
+  .shell {
+    /* ScholarSidebar renders its mobile top bar, backdrop, and the drawer
+       itself as sibling elements (no wrapping DOM node), so at this width
+       they become direct flex children of .shell alongside .content. Row
+       direction would squeeze them side-by-side; column direction stacks
+       the top bar above the content, which is what we actually want. The
+       drawer itself is position: fixed once open, so it's unaffected by
+       this and still overlays correctly regardless of flow direction. */
+    flex-direction: column;
+  }
+
+  .content {
+    padding: 1.5rem 1.25rem;
+  }
+}

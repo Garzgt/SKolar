@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Logo from "@/shared/components/Logo";
+import ThemeToggle from "@/shared/components/ThemeToggle";
 import styles from "./Navbar.module.css";
 
 const LINKS = [
@@ -30,31 +31,35 @@ export default function Navbar() {
           <Logo onDark size="md" />
         </Link>
 
-        <nav className={`${styles.links} ${open ? styles.linksOpen : ""}`}>
-          {LINKS.map((link) => (
-            <a key={link.href} href={link.href} className={styles.link} onClick={() => setOpen(false)}>
-              {link.label}
-            </a>
-          ))}
-          <Link href="/login" className={styles.link} onClick={() => setOpen(false)}>
-            Login
-          </Link>
-          <Link href="/register" className={styles.registerLink} onClick={() => setOpen(false)}>
-            Register
-          </Link>
-        </nav>
+        <div className={styles.actions}>
+          <nav className={`${styles.links} ${open ? styles.linksOpen : ""}`}>
+            {LINKS.map((link) => (
+              <a key={link.href} href={link.href} className={styles.link} onClick={() => setOpen(false)}>
+                {link.label}
+              </a>
+            ))}
+            <Link href="/login" className={styles.link} onClick={() => setOpen(false)}>
+              Login
+            </Link>
+            <Link href="/register" className={styles.registerLink} onClick={() => setOpen(false)}>
+              Register
+            </Link>
+          </nav>
 
-        <button
-          type="button"
-          className={styles.toggle}
-          aria-label="Toggle navigation menu"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className={styles.toggleBar} />
-          <span className={styles.toggleBar} />
-          <span className={styles.toggleBar} />
-        </button>
+          <ThemeToggle />
+
+          <button
+            type="button"
+            className={styles.toggle}
+            aria-label="Toggle navigation menu"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className={styles.toggleBar} />
+            <span className={styles.toggleBar} />
+            <span className={styles.toggleBar} />
+          </button>
+        </div>
       </div>
     </header>
   );

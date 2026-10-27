@@ -1,3 +1,5 @@
+import { CheckCircleIcon } from "@/shared/components/Icons";
+import Reveal from "@/shared/components/Reveal";
 import styles from "./EligibilitySection.module.css";
 
 const BASE_CRITERIA = [
@@ -18,6 +20,13 @@ export default function EligibilitySection({ period }) {
   const requireGwa = period?.require_gwa;
   const minGwa = period?.min_gwa;
 
+  const criteria = [
+    ...BASE_CRITERIA,
+    ...(requireGwa
+      ? [`You have a General Weighted Average (GWA) of at least ${minGwa} for the last semester.`]
+      : []),
+  ];
+
   return (
     <section id="eligibility" className={styles.section}>
       <div className={styles.inner}>
@@ -29,23 +38,22 @@ export default function EligibilitySection({ period }) {
 
         <h2 className={styles.heading}>Am I eligible?</h2>
         <ul className={styles.list}>
-          {BASE_CRITERIA.map((item) => (
-            <li key={item} className={styles.item}>
-              <span className={styles.check} aria-hidden="true">
-                ✓
-              </span>
-              {item}
-            </li>
-          ))}
-          {requireGwa && (
-            <li className={`${styles.item} ${styles.highlight}`}>
-              <span className={styles.check} aria-hidden="true">
-                ✓
-              </span>
-              You have a General Weighted Average (GWA) of at least {minGwa} for the last
-              semester.
-            </li>
-          )}
+          {criteria.map((item, index) => {
+            const isHighlight = requireGwa && index === criteria.length - 1;
+            return (
+              <Reveal
+                key={item}
+                as="li"
+                className={`${styles.item} ${isHighlight ? styles.highlight : ""}`}
+                style={{ transitionDelay: `${index * 110}ms` }}
+              >
+                <span className={styles.check} aria-hidden="true">
+                  <CheckCircleIcon className={styles.checkIcon} />
+                </span>
+                <span>{item}</span>
+              </Reveal>
+            );
+          })}
         </ul>
       </div>
     </section>

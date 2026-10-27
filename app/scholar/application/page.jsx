@@ -1,0 +1,27 @@
+import ApplicationForm from "./components/ApplicationForm";
+import SubmittedApplicationView from "./components/SubmittedApplicationView";
+import { getApplicationFormData } from "./services/applicationService";
+
+export const metadata = {
+  title: "My Application — SKolar",
+};
+
+// Reads the logged-in user's session and their in-progress application, so
+// this route can't be served from a static shell.
+export const instant = false;
+
+export default async function ApplicationPage() {
+  const { period, profile, application, slotsLeft } = await getApplicationFormData();
+
+  if (period && application) {
+    return (
+      <SubmittedApplicationView
+        application={application}
+        period={period}
+        slotsLeft={slotsLeft}
+      />
+    );
+  }
+
+  return <ApplicationForm period={period} profile={profile} slotsLeft={slotsLeft} />;
+}

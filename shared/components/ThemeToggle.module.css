@@ -1,0 +1,71 @@
+.track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 3.25rem;
+  height: 1.75rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--primary-light);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
+}
+
+.trackDark {
+  background: var(--primary-dark);
+}
+
+.noTransition {
+  transition: none !important;
+}
+
+.knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-base), background-color var(--transition-base);
+}
+
+.knobDark {
+  transform: translateX(1.5rem);
+  background: var(--primary);
+}
+
+.icon {
+  position: absolute;
+  width: 0.85rem;
+  height: 0.85rem;
+  transition: opacity var(--transition-base), transform var(--transition-base);
+}
+
+.sun {
+  color: var(--accent-dark);
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.moon {
+  color: #ffffff;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
+.knobDark .sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+
+.knobDark .moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}

@@ -1,4 +1,4 @@
-import { PASSWORD_RULES } from "../services/registerSchema";
+import { PASSWORD_RULES } from "@/shared/lib/passwordRules";
 import styles from "./PasswordStrengthMeter.module.css";
 
 function strengthTone(metCount, total) {

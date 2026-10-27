@@ -9,7 +9,7 @@ import Button from "@/shared/components/Button";
 import { MailIcon, LockIcon } from "@/shared/components/Icons";
 import { registerSchema } from "../services/registerSchema";
 import { registerApplicant } from "../services/registerService";
-import PasswordStrengthMeter from "./PasswordStrengthMeter";
+import PasswordStrengthMeter from "@/shared/components/PasswordStrengthMeter";
 import styles from "./RegisterForm.module.css";
 
 export default function RegisterForm() {

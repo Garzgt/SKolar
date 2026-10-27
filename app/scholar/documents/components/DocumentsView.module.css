@@ -1,0 +1,160 @@
+.wrap {
+  animation: fadeIn 400ms ease both;
+}
+
+.heading {
+  font-size: 1.6rem;
+  color: var(--primary);
+  margin-bottom: 0.35rem;
+}
+
+.subtext {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  min-width: 10rem;
+}
+
+.progressNumbers {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+
+.progressValue {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.progressTotal {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.progressBar {
+  width: 10rem;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width var(--transition-base);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1.1rem;
+}
+
+.emptyCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.75rem;
+  margin-top: 1rem;
+}
+
+.emptyIcon {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+  animation: scaleIn 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.emptyIcon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.emptyHeading {
+  font-size: 1.1rem;
+  color: var(--primary);
+}
+
+.emptyText {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-top: 0.15rem;
+}
+
+.emptyHint {
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+.emptyHint a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .emptyCard {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .headerRow {
+    align-items: flex-start;
+  }
+
+  .progress {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .progressBar {
+    width: 100%;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

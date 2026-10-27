@@ -1,7 +1,5 @@
-export function confirmSignupEmail({ code }) {
-  const subject = "Confirm your email address";
-
-  const html = `
+function codeEmailCard({ heading, bodyText, code, footerText }) {
+  return `
     <div style="background-color: #F8FAFC; padding: 40px 16px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;">
       <div style="max-width: 440px; margin: 0 auto; background-color: #FFFFFF; border-radius: 16px; padding: 36px 32px; border: 1px solid #E2E8F0;">
 
@@ -9,10 +7,10 @@ export function confirmSignupEmail({ code }) {
           <span style="display: inline-block; background-color: #FACC15; color: #15296B; font-weight: 700; font-size: 22px; padding: 4px 10px; border-radius: 6px; line-height: 1;">SK</span><span style="font-weight: 700; font-size: 22px; color: #1E3A8A; line-height: 1;">olar</span>
         </div>
 
-        <h2 style="color: #0F172A; font-size: 20px; text-align: center; margin: 0 0 10px;">Confirm your email address</h2>
+        <h2 style="color: #0F172A; font-size: 20px; text-align: center; margin: 0 0 10px;">${heading}</h2>
 
         <p style="color: #64748B; font-size: 14px; text-align: center; line-height: 1.6; margin: 0 0 28px;">
-          Use the code below to verify your SKolar account and continue your SK Sta. Lucia scholarship application.
+          ${bodyText}
         </p>
 
         <div style="background-color: #DBEAFE; border-radius: 12px; padding: 22px; text-align: center; margin-bottom: 20px;">
@@ -26,13 +24,36 @@ export function confirmSignupEmail({ code }) {
         <hr style="border: none; border-top: 1px solid #E2E8F0; margin: 0 0 20px;" />
 
         <p style="color: #94A3B8; font-size: 12px; text-align: center; line-height: 1.6; margin: 0;">
-          Didn't request this? You can safely ignore this email.
+          ${footerText}
           <br />SK Sta. Lucia, Masantol, Pampanga
         </p>
 
       </div>
     </div>
   `;
+}
 
-  return { subject, html };
+export function confirmSignupEmail({ code }) {
+  return {
+    subject: "Confirm your email address",
+    html: codeEmailCard({
+      heading: "Confirm your email address",
+      bodyText:
+        "Use the code below to verify your SKolar account and continue your SK Sta. Lucia scholarship application.",
+      code,
+      footerText: "Didn't request this? You can safely ignore this email.",
+    }),
+  };
+}
+
+export function resetPasswordEmail({ code }) {
+  return {
+    subject: "Reset your password",
+    html: codeEmailCard({
+      heading: "Reset your password",
+      bodyText: "Use the code below to reset your SKolar account password.",
+      code,
+      footerText: "Didn't request this? You can safely ignore this email — your password won't change.",
+    }),
+  };
 }

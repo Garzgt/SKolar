@@ -1,0 +1,85 @@
+import Link from "next/link";
+import StatusBadge from "@/shared/components/StatusBadge";
+import { APPLICATION_STATUS_TONE, APPLICATION_STATUS_LABEL } from "@/shared/lib/constants";
+import ApplicationSidebar from "./ApplicationSidebar";
+import styles from "./SubmittedApplicationView.module.css";
+
+function formatDate(iso) {
+  return new Date(iso).toLocaleDateString("en-PH", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+export default function SubmittedApplicationView({ application, period, slotsLeft }) {
+  return (
+    <div className={styles.layout}>
+      <div className={styles.formColumn}>
+        <h1 className={styles.heading}>My Application</h1>
+        <p className={styles.subtext}>
+          {period.semester} {period.school_year}
+        </p>
+
+        <div className={styles.card}>
+          <div className={styles.statusRow}>
+            <StatusBadge tone={APPLICATION_STATUS_TONE[application.status]}>
+              {APPLICATION_STATUS_LABEL[application.status]}
+            </StatusBadge>
+            <span className={styles.submittedDate}>
+              Submitted {formatDate(application.submitted_at)}
+            </span>
+          </div>
+
+          {application.status === "rejected" && application.remarks && (
+            <p className={styles.remark}>Reason: {application.remarks}</p>
+          )}
+          {application.status === "needs_reupload" && (
+            <p className={styles.remark}>
+              One or more documents need to be re-uploaded. Visit the{" "}
+              <Link href="/scholar/documents" className={styles.remarkLink}>
+                Documents
+              </Link>{" "}
+              page for details.
+            </p>
+          )}
+
+          <dl className={styles.summary}>
+            <div className={styles.row}>
+              <dt>School</dt>
+              <dd>{application.school}</dd>
+            </div>
+            <div className={styles.row}>
+              <dt>Course</dt>
+              <dd>{application.course}</dd>
+            </div>
+            <div className={styles.row}>
+              <dt>Year level</dt>
+              <dd>{application.year_level}</dd>
+            </div>
+            {application.gwa && (
+              <div className={styles.row}>
+                <dt>GWA</dt>
+                <dd>{application.gwa}</dd>
+              </div>
+            )}
+            <div className={styles.row}>
+              <dt>E-wallet</dt>
+              <dd>
+                {application.ewallet_type === "gcash" ? "GCash" : "Maya"} —{" "}
+                {application.ewallet_name}
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <p className={styles.note}>
+          Your application details are locked once submitted. Contact the SK office if something
+          needs correcting.
+        </p>
+      </div>
+
+      <ApplicationSidebar period={period} slotsLeft={slotsLeft} />
+    </div>
+  );
+}

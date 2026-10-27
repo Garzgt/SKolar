@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./Reveal.module.css";
 
-export default function Reveal({ children, className = "" }) {
+export default function Reveal({ children, className = "", style, as: Tag = "div" }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
 
@@ -26,8 +26,12 @@ export default function Reveal({ children, className = "" }) {
   }, []);
 
   return (
-    <div ref={ref} className={`${styles.reveal} ${visible ? styles.visible : ""} ${className}`}>
+    <Tag
+      ref={ref}
+      className={`${styles.reveal} ${visible ? styles.visible : ""} ${className}`}
+      style={style}
+    >
       {children}
-    </div>
+    </Tag>
   );
 }

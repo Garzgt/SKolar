@@ -36,3 +36,43 @@ export const APPLICATION_STATUS_LABEL = {
   approved: "Approved",
   rejected: "Rejected",
 };
+
+export const DOCUMENT_TYPES = [
+  { key: "valid_id", label: "Valid ID", hint: "Any government-issued ID with your photo." },
+  { key: "voter_cert", label: "Voter's Certificate", hint: "Issued by COMELEC, if available." },
+  {
+    key: "coe_cor",
+    label: "Certificate of Enrollment / COR",
+    hint: "For the current school year.",
+  },
+  {
+    key: "indigency",
+    label: "Certificate of Indigency",
+    hint: "Issued by Barangay Sta. Lucia.",
+  },
+  {
+    key: "ewallet_qr",
+    label: "E-wallet QR Code",
+    hint: "Your GCash or Maya QR for stipend payout.",
+  },
+  { key: "photo", label: "2x2 ID Photo", hint: "Recent photo with a plain background." },
+  { key: "report_card", label: "Report Card / Grade Slip", hint: "Your latest available grades." },
+  { key: "birth_cert", label: "Birth Certificate", hint: "PSA copy, if available." },
+  {
+    key: "guardian_consent",
+    label: "Guardian Consent Form",
+    hint: "Signed by your parent or guardian.",
+  },
+  {
+    key: "guardian_id",
+    label: "Guardian's Valid ID",
+    hint: "Government-issued ID of your parent or guardian.",
+  },
+];
+
+export const DOCUMENT_STATUS_CONFIG = {
+  missing: { tone: "neutral", label: "Not uploaded" },
+  uploaded: { tone: "warning", label: "Pending Review" },
+  verified: { tone: "success", label: "Verified" },
+  needs_reupload: { tone: "danger", label: "Needs Re-upload" },
+};

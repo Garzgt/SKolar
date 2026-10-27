@@ -1,4 +1,5 @@
 import { Poppins, Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -25,8 +26,14 @@ export default function RootLayout({ children }) {
       lang="en"
       data-scroll-behavior="smooth"
       className={`${poppins.variable} ${inter.variable}`}
+      suppressHydrationWarning
     >
-      <body>{children}</body>
+      <body>
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`try{if(localStorage.getItem('skolar-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}`}
+        </Script>
+        {children}
+      </body>
     </html>
   );
 }

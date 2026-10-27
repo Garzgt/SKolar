@@ -1,7 +1,7 @@
 import "server-only";
 import { createAdminClient } from "@/shared/lib/supabase/admin";
 import { sendEmail } from "./emailService";
-import { confirmSignupEmail } from "./emailTemplates";
+import { confirmSignupEmail, resetPasswordEmail } from "./emailTemplates";
 
 const CODE_TTL_MINUTES = 15;
 
@@ -9,23 +9,31 @@ function generateSixDigitCode() {
   return String(Math.floor(100000 + Math.random() * 900000));
 }
 
-async function storeAndSendCode({ userId, email }) {
+function buildEmailFor(purpose, code) {
+  return purpose === "reset" ? resetPasswordEmail({ code }) : confirmSignupEmail({ code });
+}
+
+async function storeAndSendCode({ userId, email, purpose }) {
   const adminClient = createAdminClient();
   const code = generateSixDigitCode();
   const expiresAt = new Date(Date.now() + CODE_TTL_MINUTES * 60 * 1000).toISOString();
 
-  // Only one active code per email at a time.
-  await adminClient.from("email_verification_codes").delete().eq("email", email);
+  // Only one active code per email + purpose at a time.
+  await adminClient
+    .from("email_verification_codes")
+    .delete()
+    .eq("email", email)
+    .eq("purpose", purpose);
 
   const { error: insertError } = await adminClient
     .from("email_verification_codes")
-    .insert({ user_id: userId, email, code, expires_at: expiresAt });
+    .insert({ user_id: userId, email, code, purpose, expires_at: expiresAt });
 
   if (insertError) {
     return { error: "Something went wrong sending your verification code. Please try again." };
   }
 
-  const { subject, html } = confirmSignupEmail({ code });
+  const { subject, html } = buildEmailFor(purpose, code);
 
   try {
     await sendEmail({ to: email, subject, html });
@@ -42,25 +50,30 @@ async function storeAndSendCode({ userId, email }) {
 }
 
 export async function sendVerificationCodeForNewUser({ userId, email }) {
-  return storeAndSendCode({ userId, email });
+  return storeAndSendCode({ userId, email, purpose: "signup" });
 }
 
-// Used by the explicit "Resend code" button — always sends a fresh code.
-// The verify-email page enforces its own cooldown between clicks, which is
-// the anti-spam protection for this path.
-export async function resendVerificationCode({ email }) {
+export async function sendPasswordResetCode({ userId, email }) {
+  return storeAndSendCode({ userId, email, purpose: "reset" });
+}
+
+// Used by explicit "Resend code" buttons — always sends a fresh code. The
+// page calling this enforces its own cooldown between clicks, which is the
+// anti-spam protection for this path.
+export async function resendVerificationCode({ email, purpose = "signup" }) {
   const adminClient = createAdminClient();
   const { data: existing } = await adminClient
     .from("email_verification_codes")
     .select("user_id")
     .eq("email", email)
+    .eq("purpose", purpose)
     .maybeSingle();
 
   if (!existing) {
-    return { error: "We couldn't find a pending registration for this email." };
+    return { error: "We couldn't find a pending request for this email." };
   }
 
-  return storeAndSendCode({ userId: existing.user_id, email });
+  return storeAndSendCode({ userId: existing.user_id, email, purpose });
 }
 
 // Used when someone re-submits the register form for an email that already
@@ -74,6 +87,7 @@ export async function recoverPendingRegistration({ email }) {
     .from("email_verification_codes")
     .select("user_id, expires_at")
     .eq("email", email)
+    .eq("purpose", "signup")
     .maybeSingle();
 
   if (!existing) {
@@ -84,10 +98,13 @@ export async function recoverPendingRegistration({ email }) {
     return { error: null };
   }
 
-  return storeAndSendCode({ userId: existing.user_id, email });
+  return storeAndSendCode({ userId: existing.user_id, email, purpose: "signup" });
 }
 
-export async function verifyCode({ email, code }) {
+// Validates a code without taking any action — the caller decides what to
+// do on success (confirm a signup, allow a password reset, etc.) and must
+// call consumeCode() once that action is actually completed.
+export async function verifyCode({ email, code, purpose = "signup" }) {
   const adminClient = createAdminClient();
 
   const { data: row } = await adminClient
@@ -95,6 +112,7 @@ export async function verifyCode({ email, code }) {
     .select("id, user_id, expires_at")
     .eq("email", email)
     .eq("code", code)
+    .eq("purpose", purpose)
     .maybeSingle();
 
   if (!row) {
@@ -105,15 +123,10 @@ export async function verifyCode({ email, code }) {
     return { error: "That code has expired. Request a new one below." };
   }
 
-  const { error: confirmError } = await adminClient.auth.admin.updateUserById(row.user_id, {
-    email_confirm: true,
-  });
+  return { error: null, userId: row.user_id, codeRowId: row.id };
+}
 
-  if (confirmError) {
-    return { error: "Something went wrong verifying your account. Please try again." };
-  }
-
-  await adminClient.from("email_verification_codes").delete().eq("id", row.id);
-
-  return { error: null };
+export async function consumeCode(codeRowId) {
+  const adminClient = createAdminClient();
+  await adminClient.from("email_verification_codes").delete().eq("id", codeRowId);
 }
