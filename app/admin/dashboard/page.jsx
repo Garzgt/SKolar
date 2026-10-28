@@ -1,23 +1,24 @@
-import { connection } from "next/server";
-import { createClient } from "@/shared/lib/supabase/server";
-import DashboardPlaceholder from "@/shared/components/DashboardPlaceholder";
+import AdminWelcomeHeader from "./components/AdminWelcomeHeader";
+import AdminStatCards from "./components/AdminStatCards";
+import RecentApplicationsList from "./components/RecentApplicationsList";
+import { getAdminDashboardData } from "./services/adminDashboardService";
 
-// Reads the logged-in user's session via cookies, so this route can't be
-// served from a static shell.
+export const metadata = {
+  title: "Admin Dashboard — SKolar",
+};
+
+// Reads the logged-in admin's session and live application stats, so this
+// route can't be served from a static shell.
 export const instant = false;
 
 export default async function AdminDashboardPage() {
-  await connection();
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const { profile, period, statusCounts, recentApplications } = await getAdminDashboardData();
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("first_name")
-    .eq("id", user.id)
-    .single();
-
-  return <DashboardPlaceholder roleLabel="Super Admin" name={profile?.first_name ?? "Chairman"} />;
+  return (
+    <div>
+      <AdminWelcomeHeader name={profile?.first_name} period={period} />
+      <AdminStatCards statusCounts={statusCounts} />
+      <RecentApplicationsList applications={recentApplications} />
+    </div>
+  );
 }

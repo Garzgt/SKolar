@@ -33,6 +33,13 @@ export async function loginUser(values) {
     // didn't check "Remember me", downgrade them to session-only cookies
     // (same name/value, no expiry) so they're cleared when the browser
     // closes instead of keeping them signed in.
+    //
+    // httpOnly is deliberately left false (matching @supabase/ssr's own
+    // default for these cookies): the browser-side Supabase client reads
+    // its session straight from this cookie, which an httpOnly flag would
+    // silently break for anything client-side — e.g. Realtime subscriptions
+    // would report "SUBSCRIBED" successfully but never actually receive
+    // events, since the socket would have no way to authenticate.
     const cookieStore = await cookies();
     const authCookies = cookieStore
       .getAll()
@@ -41,7 +48,7 @@ export async function loginUser(values) {
     for (const cookie of authCookies) {
       cookieStore.set(cookie.name, cookie.value, {
         path: "/",
-        httpOnly: true,
+        httpOnly: false,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
       });

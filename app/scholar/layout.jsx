@@ -16,9 +16,15 @@ export default async function ScholarLayout({ children }) {
     .eq("id", user.id)
     .single();
 
+  const { count: unreadCount } = await supabase
+    .from("notifications")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", user.id)
+    .eq("is_read", false);
+
   return (
     <div className={styles.shell}>
-      <ScholarSidebar name={profile?.first_name} />
+      <ScholarSidebar name={profile?.first_name} unreadCount={unreadCount ?? 0} userId={user.id} />
       <main className={styles.content}>{children}</main>
     </div>
   );

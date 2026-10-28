@@ -1,6 +1,12 @@
 import Link from "next/link";
+import Button from "@/shared/components/Button";
 import StatusBadge from "@/shared/components/StatusBadge";
-import { APPLICATION_STATUS_TONE, APPLICATION_STATUS_LABEL } from "@/shared/lib/constants";
+import { FolderIcon } from "@/shared/components/Icons";
+import {
+  APPLICATION_STATUS_TONE,
+  APPLICATION_STATUS_LABEL,
+  DOCUMENT_TYPES,
+} from "@/shared/lib/constants";
 import ApplicationSidebar from "./ApplicationSidebar";
 import styles from "./SubmittedApplicationView.module.css";
 
@@ -12,7 +18,17 @@ function formatDate(iso) {
   });
 }
 
-export default function SubmittedApplicationView({ application, period, slotsLeft }) {
+export default function SubmittedApplicationView({
+  application,
+  period,
+  slotsLeft,
+  documentsSubmitted,
+}) {
+  const totalDocs = DOCUMENT_TYPES.length;
+  const docsPercent =
+    documentsSubmitted != null ? Math.round((documentsSubmitted / totalDocs) * 100) : 0;
+  const docsComplete = documentsSubmitted != null && documentsSubmitted >= totalDocs;
+
   return (
     <div className={styles.layout}>
       <div className={styles.formColumn}>
@@ -77,6 +93,37 @@ export default function SubmittedApplicationView({ application, period, slotsLef
           Your application details are locked once submitted. Contact the SK office if something
           needs correcting.
         </p>
+
+        {documentsSubmitted != null && (
+          <div className={styles.nextStep}>
+            <div className={styles.nextStepIcon} aria-hidden="true">
+              <FolderIcon />
+            </div>
+
+            <div className={styles.nextStepBody}>
+              <p className={styles.nextStepLabel}>Next step</p>
+              <h2 className={styles.nextStepHeading}>
+                {docsComplete
+                  ? "All documents submitted"
+                  : documentsSubmitted === 0
+                    ? "Upload your required documents"
+                    : "Continue uploading your documents"}
+              </h2>
+              <p className={styles.nextStepText}>
+                {docsComplete
+                  ? "You've submitted all required documents. We'll review them along with your application."
+                  : `You've submitted ${documentsSubmitted} of ${totalDocs} required documents. Finish the rest so your application can be reviewed.`}
+              </p>
+              <div className={styles.nextStepProgress}>
+                <div className={styles.nextStepFill} style={{ width: `${docsPercent}%` }} />
+              </div>
+            </div>
+
+            <Button href="/scholar/documents" variant="primary" className={styles.nextStepButton}>
+              {documentsSubmitted === 0 ? "Upload Now" : "Go to Documents"}
+            </Button>
+          </div>
+        )}
       </div>
 
       <ApplicationSidebar period={period} slotsLeft={slotsLeft} />

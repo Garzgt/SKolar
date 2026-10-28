@@ -9,7 +9,6 @@ import {
   HomeIcon,
   FileTextIcon,
   FolderIcon,
-  ClipboardCheckIcon,
   CreditCardIcon,
   BellIcon,
   UserIcon,
@@ -18,26 +17,35 @@ import {
   XIcon,
 } from "@/shared/components/Icons";
 import { logout } from "@/shared/services/authService";
+import { useNotificationsRealtime } from "@/shared/hooks/useNotificationsRealtime";
 import styles from "./ScholarSidebar.module.css";
 
 const LINKS = [
   { href: "/scholar/dashboard", label: "Dashboard", Icon: HomeIcon },
   { href: "/scholar/application", label: "My Application", Icon: FileTextIcon },
   { href: "/scholar/documents", label: "Documents", Icon: FolderIcon },
-  { href: "/scholar/status", label: "Application Status", Icon: ClipboardCheckIcon },
   { href: "/scholar/payments", label: "Payments", Icon: CreditCardIcon },
   { href: "/scholar/notifications", label: "Notifications", Icon: BellIcon },
   { href: "/scholar/profile", label: "Profile", Icon: UserIcon },
 ];
 
-export default function ScholarSidebar({ name }) {
+export default function ScholarSidebar({ name, unreadCount: initialUnreadCount = 0, userId }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(initialUnreadCount);
+
+  useNotificationsRealtime(userId, {
+    onInsert: () => setUnreadCount((c) => c + 1),
+    onUpdate: (row) => {
+      if (row.is_read) setUnreadCount((c) => Math.max(c - 1, 0));
+    },
+  });
 
   const nav = (
     <nav className={styles.nav}>
       {LINKS.map(({ href, label, Icon }) => {
         const active = pathname === href || pathname?.startsWith(`${href}/`);
+        const showBadge = href === "/scholar/notifications" && unreadCount > 0;
         return (
           <Link
             key={href}
@@ -46,7 +54,12 @@ export default function ScholarSidebar({ name }) {
             onClick={() => setOpen(false)}
           >
             <Icon className={styles.linkIcon} />
-            {label}
+            <span className={styles.linkLabel}>{label}</span>
+            {showBadge && (
+              <span key={unreadCount} className={styles.badge}>
+                {unreadCount > 9 ? "9+" : unreadCount}
+              </span>
+            )}
           </Link>
         );
       })}

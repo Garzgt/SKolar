@@ -37,6 +37,7 @@ export async function getApplicationFormData() {
 
   let application = null;
   let slotsLeft = null;
+  let documentsSubmitted = null;
   if (period) {
     const { data } = await supabase
       .from("applications")
@@ -52,9 +53,17 @@ export async function getApplicationFormData() {
       .eq("period_id", period.id)
       .eq("status", "approved");
     slotsLeft = Math.max(period.slots - (approvedCount ?? 0), 0);
+
+    if (application) {
+      const { count: docsCount } = await supabase
+        .from("documents")
+        .select("id", { count: "exact", head: true })
+        .eq("application_id", application.id);
+      documentsSubmitted = docsCount ?? 0;
+    }
   }
 
-  return { period, profile, application, slotsLeft };
+  return { period, profile, application, slotsLeft, documentsSubmitted };
 }
 
 export async function submitApplication(values) {
