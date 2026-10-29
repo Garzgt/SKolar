@@ -11,10 +11,10 @@ export const metadata = {
 export const instant = false;
 
 export default async function ApplicationPage() {
-  const { period, profile, application, slotsLeft, documentsSubmitted } =
+  const { period, profile, application, slotsLeft, documentsSubmitted, eligible } =
     await getApplicationFormData();
 
-  if (period && application) {
+  if (period && eligible && application) {
     return (
       <SubmittedApplicationView
         application={application}
@@ -25,5 +25,5 @@ export default async function ApplicationPage() {
     );
   }
 
-  return <ApplicationForm period={period} profile={profile} slotsLeft={slotsLeft} />;
+  return <ApplicationForm period={period} profile={profile} slotsLeft={slotsLeft} eligible={eligible} />;
 }

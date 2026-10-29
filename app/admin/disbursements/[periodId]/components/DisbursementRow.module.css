@@ -1,0 +1,373 @@
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.4rem;
+  animation: fadeInUp 420ms ease both;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.none {
+  border-left-color: var(--border);
+}
+
+.pending {
+  border-left-color: var(--warning);
+}
+
+.success {
+  border-left-color: var(--success);
+}
+
+.failed {
+  border-left-color: var(--danger);
+}
+
+.iconWrap {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text-muted);
+}
+
+.pending .iconWrap {
+  background: var(--warning-light);
+  color: var(--warning);
+}
+
+.success .iconWrap {
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.failed .iconWrap {
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.body {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.qrThumb,
+.qrMissing {
+  flex-shrink: 0;
+  width: 4rem;
+  height: 4rem;
+  margin-left: auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.qrThumb {
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--background);
+  cursor: zoom-in;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.qrThumb:hover {
+  border-color: var(--primary);
+  transform: scale(1.04);
+}
+
+.qrImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.qrMissing {
+  border: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  color: var(--text-muted);
+}
+
+.qrMissingIcon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.qrMissingLabel {
+  font-size: 0.62rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.lightboxBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 100;
+  animation: fadeIn 180ms ease both;
+}
+
+.lightboxPanel {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem;
+  max-width: min(24rem, 100%);
+  width: 100%;
+  animation: scaleIn 220ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.lightboxHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.lightboxTitle {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lightboxClose {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--text-muted);
+  background: var(--background);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.lightboxClose:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.lightboxImage {
+  width: 100%;
+  border-radius: var(--radius-md);
+  display: block;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.name {
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.successNote {
+  font-size: 0.82rem;
+  color: var(--success);
+  margin-top: 0.6rem;
+}
+
+.failNote {
+  font-size: 0.82rem;
+  color: var(--danger);
+  background: var(--danger-light);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.pendingNote {
+  font-size: 0.82rem;
+  color: var(--warning);
+  margin-top: 0.6rem;
+}
+
+.confirmPanel {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 14rem;
+}
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.amountInput {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.amountInput:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.error {
+  font-size: 0.8rem;
+  color: var(--danger);
+  margin-top: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.disburseButton {
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--primary);
+  background: var(--primary-light);
+  border: 1px solid transparent;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.disburseButton:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.confirmButton {
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--success);
+  background: var(--success-light);
+  border: 1px solid transparent;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.confirmButton:hover:not(:disabled) {
+  background: var(--success);
+  color: #ffffff;
+}
+
+.confirmButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.cancelButton {
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: var(--text-muted);
+  background: var(--background);
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition-fast);
+}
+
+.cancelButton:hover:not(:disabled) {
+  border-color: var(--text-muted);
+}
+
+.cancelButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 640px) {
+  .titleRow {
+    flex-direction: column;
+  }
+
+  .qrThumb,
+  .qrMissing {
+    margin-left: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

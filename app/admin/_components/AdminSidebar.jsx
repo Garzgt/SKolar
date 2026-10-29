@@ -8,6 +8,8 @@ import ThemeToggle from "@/shared/components/ThemeToggle";
 import {
   HomeIcon,
   ClipboardCheckIcon,
+  CalendarIcon,
+  WalletIcon,
   LogOutIcon,
   MenuIcon,
   XIcon,
@@ -18,6 +20,8 @@ import styles from "./AdminSidebar.module.css";
 const LINKS = [
   { href: "/admin/dashboard", label: "Dashboard", Icon: HomeIcon },
   { href: "/admin/applications", label: "Applications", Icon: ClipboardCheckIcon },
+  { href: "/admin/periods", label: "Periods", Icon: CalendarIcon },
+  { href: "/admin/disbursements", label: "Disbursements", Icon: WalletIcon },
 ];
 
 export default function AdminSidebar({ name }) {

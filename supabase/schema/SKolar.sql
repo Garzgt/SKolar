@@ -118,6 +118,7 @@ CREATE TABLE public.email_verification_codes (
   code text NOT NULL,
   expires_at timestamp with time zone NOT NULL,
   created_at timestamp with time zone NOT NULL DEFAULT now(),
+  purpose text NOT NULL DEFAULT 'signup'::text CHECK (purpose = ANY (ARRAY['signup'::text, 'reset'::text])),
   CONSTRAINT email_verification_codes_pkey PRIMARY KEY (id),
   CONSTRAINT email_verification_codes_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id)
 );

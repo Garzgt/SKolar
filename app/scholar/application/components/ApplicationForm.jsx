@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Button from "@/shared/components/Button";
-import { CalendarIcon } from "@/shared/components/Icons";
+import { CalendarIcon, AlertCircleIcon } from "@/shared/components/Icons";
 import ApplicationStepper from "./ApplicationStepper";
 import ApplicationSidebar from "./ApplicationSidebar";
 import PersonalInfoStep from "./PersonalInfoStep";
@@ -17,7 +17,7 @@ import { buildApplicationSchema, STEPS } from "../services/applicationSchema";
 import { submitApplication } from "../services/applicationService";
 import styles from "./ApplicationForm.module.css";
 
-export default function ApplicationForm({ period, profile, slotsLeft }) {
+export default function ApplicationForm({ period, profile, slotsLeft, eligible = true }) {
   const router = useRouter();
   const [stepIndex, setStepIndex] = useState(0);
   const [serverError, setServerError] = useState(null);
@@ -83,6 +83,30 @@ export default function ApplicationForm({ period, profile, slotsLeft }) {
             <p className={styles.closedHint}>
               Check the <Link href="/">landing page</Link> or your Notifications for the next
               announcement.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!eligible) {
+    return (
+      <div className={styles.closedWrap}>
+        <h1 className={styles.heading}>My Application</h1>
+        <div className={styles.closedCard}>
+          <div className={styles.closedIcon} aria-hidden="true">
+            <AlertCircleIcon />
+          </div>
+          <div>
+            <h2 className={styles.closedHeading}>Renewal Scholars Only</h2>
+            <p className={styles.closedText}>
+              This application round is open only to students who were already approved as a
+              scholar in an earlier period.
+            </p>
+            <p className={styles.closedHint}>
+              If you&apos;re applying for the first time, watch your Notifications for the next
+              New Applicants round.
             </p>
           </div>
         </div>

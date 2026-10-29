@@ -76,3 +76,10 @@ export const DOCUMENT_STATUS_CONFIG = {
   verified: { tone: "success", label: "Verified" },
   needs_reupload: { tone: "danger", label: "Needs Re-upload" },
 };
+
+export const DISBURSEMENT_STATUS_CONFIG = {
+  none: { tone: "neutral", label: "Not Disbursed" },
+  pending: { tone: "warning", label: "Processing" },
+  success: { tone: "success", label: "Paid" },
+  failed: { tone: "danger", label: "Failed" },
+};

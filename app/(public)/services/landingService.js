@@ -1,5 +1,6 @@
 import { connection } from "next/server";
 import { createClient } from "@/shared/lib/supabase/server";
+import { createAdminClient } from "@/shared/lib/supabase/admin";
 import { PERIOD_STATUS } from "@/shared/lib/constants";
 
 function todayIso() {
@@ -33,7 +34,7 @@ function pickFeaturedPeriod(periods) {
   return periods[0];
 }
 
-async function buildStatusBanner(supabase, period) {
+async function buildStatusBanner(period) {
   if (!period) {
     return {
       status: PERIOD_STATUS.CLOSED,
@@ -46,7 +47,13 @@ async function buildStatusBanner(supabase, period) {
 
   const today = todayIso();
 
-  const { count: approvedCount } = await supabase
+  // Approved-slot counting needs to see every applicant's status, not just
+  // the viewer's own rows - RLS on `applications` only grants that to
+  // `is_super_admin()`, so a logged-out visitor (or a non-admin scholar)
+  // would otherwise always get back a count of 0. The service-role client
+  // bypasses RLS for this read-only, aggregate-only count.
+  const admin = createAdminClient();
+  const { count: approvedCount } = await admin
     .from("applications")
     .select("id", { count: "exact", head: true })
     .eq("period_id", period.id)
@@ -84,11 +91,13 @@ async function buildStatusBanner(supabase, period) {
     };
   }
 
+  const renewalNote = period.type === "renewal" ? " This round is for renewing scholars only." : "";
+
   return {
     status: PERIOD_STATUS.OPEN,
     text: `Applications are OPEN for ${formatPeriodLabel(period)}. Deadline: ${formatDate(
       period.close_date
-    )}. ${slotsLeft} of ${period.slots} slots left.`,
+    )}.${renewalNote} ${slotsLeft} of ${period.slots} slots left.`,
     slotsLeft,
     slotsTotal: period.slots,
     applyEnabled: true,
@@ -113,7 +122,7 @@ export async function getLandingPageData() {
   ]);
 
   const period = pickFeaturedPeriod(periods ?? []);
-  const banner = await buildStatusBanner(supabase, period);
+  const banner = await buildStatusBanner(period);
 
   return {
     period,

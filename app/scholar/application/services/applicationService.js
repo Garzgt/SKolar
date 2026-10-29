@@ -2,6 +2,7 @@
 
 import { connection } from "next/server";
 import { createClient } from "@/shared/lib/supabase/server";
+import { createAdminClient } from "@/shared/lib/supabase/admin";
 import { buildApplicationSchema } from "./applicationSchema";
 
 function todayIso() {
@@ -16,6 +17,19 @@ async function getOpenPeriod(supabase) {
 
   const today = todayIso();
   return (periods ?? []).find((p) => p.open_date <= today && today <= p.close_date) ?? null;
+}
+
+// Renewal periods are only open to students who were approved as a scholar
+// in some earlier period - everyone else is directed back to wait for the
+// next "New Applicants" round.
+async function hasPriorApproval(supabase, userId) {
+  const { data } = await supabase
+    .from("applications")
+    .select("id")
+    .eq("user_id", userId)
+    .eq("status", "approved")
+    .limit(1);
+  return Boolean(data?.length);
 }
 
 export async function getApplicationFormData() {
@@ -38,32 +52,45 @@ export async function getApplicationFormData() {
   let application = null;
   let slotsLeft = null;
   let documentsSubmitted = null;
+  let eligible = true;
+
   if (period) {
-    const { data } = await supabase
-      .from("applications")
-      .select("*")
-      .eq("user_id", user.id)
-      .eq("period_id", period.id)
-      .maybeSingle();
-    application = data;
+    if (period.type === "renewal") {
+      eligible = await hasPriorApproval(supabase, user.id);
+    }
 
-    const { count: approvedCount } = await supabase
-      .from("applications")
-      .select("id", { count: "exact", head: true })
-      .eq("period_id", period.id)
-      .eq("status", "approved");
-    slotsLeft = Math.max(period.slots - (approvedCount ?? 0), 0);
+    if (eligible) {
+      const { data } = await supabase
+        .from("applications")
+        .select("*")
+        .eq("user_id", user.id)
+        .eq("period_id", period.id)
+        .maybeSingle();
+      application = data;
 
-    if (application) {
-      const { count: docsCount } = await supabase
-        .from("documents")
+      // A non-admin scholar's own session can only see their own rows under
+      // RLS, so counting approved slots needs the service-role client -
+      // otherwise everyone but the Super Admin would see a count of (at
+      // most) 1, undercounting every other approved scholar.
+      const admin = createAdminClient();
+      const { count: approvedCount } = await admin
+        .from("applications")
         .select("id", { count: "exact", head: true })
-        .eq("application_id", application.id);
-      documentsSubmitted = docsCount ?? 0;
+        .eq("period_id", period.id)
+        .eq("status", "approved");
+      slotsLeft = Math.max(period.slots - (approvedCount ?? 0), 0);
+
+      if (application) {
+        const { count: docsCount } = await supabase
+          .from("documents")
+          .select("id", { count: "exact", head: true })
+          .eq("application_id", application.id);
+        documentsSubmitted = docsCount ?? 0;
+      }
     }
   }
 
-  return { period, profile, application, slotsLeft, documentsSubmitted };
+  return { period, profile, application, slotsLeft, documentsSubmitted, eligible };
 }
 
 export async function submitApplication(values) {
@@ -75,6 +102,10 @@ export async function submitApplication(values) {
   const period = await getOpenPeriod(supabase);
   if (!period) {
     return { error: "Applications are not currently open." };
+  }
+
+  if (period.type === "renewal" && !(await hasPriorApproval(supabase, user.id))) {
+    return { error: "This round is only open to renewing scholars." };
   }
 
   const { data: existing } = await supabase
