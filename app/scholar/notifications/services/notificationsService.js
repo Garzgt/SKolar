@@ -60,3 +60,24 @@ export async function markAllNotificationsRead() {
 
   return { error: null };
 }
+
+// Takes an array of ids so one call covers deleting a single notification,
+// a multi-select batch, or "select all" - the caller just varies the length.
+export async function deleteNotifications(ids) {
+  if (!ids?.length) return { error: null };
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { error: "You must be logged in." };
+
+  const { error } = await supabase.from("notifications").delete().in("id", ids).eq("user_id", user.id);
+
+  if (error) {
+    console.error("[notificationsService] Failed to delete notifications:", error);
+    return { error: "Something went wrong deleting your notifications. Please try again." };
+  }
+
+  return { error: null };
+}

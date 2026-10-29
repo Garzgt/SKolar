@@ -10,6 +10,7 @@ import {
   ClipboardCheckIcon,
   CalendarIcon,
   WalletIcon,
+  MegaphoneIcon,
   LogOutIcon,
   MenuIcon,
   XIcon,
@@ -22,6 +23,7 @@ const LINKS = [
   { href: "/admin/applications", label: "Applications", Icon: ClipboardCheckIcon },
   { href: "/admin/periods", label: "Periods", Icon: CalendarIcon },
   { href: "/admin/disbursements", label: "Disbursements", Icon: WalletIcon },
+  { href: "/admin/announcements", label: "Announcements", Icon: MegaphoneIcon },
 ];
 
 export default function AdminSidebar({ name }) {
