@@ -1,5 +1,22 @@
 import { z } from "zod";
 
+// Matches 09XXXXXXXXX or +63/63 9XXXXXXXXX, with spaces/dashes anywhere
+// (the inputs are placeholder-hinted "09XX XXX XXXX") stripped before the
+// check. Validated, not reshaped - whatever the user typed is still what
+// gets saved.
+const PH_MOBILE_REGEX = /^(?:\+?63|0)9\d{9}$/;
+
+function phoneField(message) {
+  return z
+    .string()
+    .trim()
+    .min(1, message)
+    .refine(
+      (v) => PH_MOBILE_REGEX.test(v.replace(/[\s-]/g, "")),
+      "Enter a valid PH mobile number (e.g. 09171234567)"
+    );
+}
+
 export function buildApplicationSchema(requireGwa) {
   return z.object({
     firstName: z.string().trim().min(1, "Enter your first name"),
@@ -8,7 +25,7 @@ export function buildApplicationSchema(requireGwa) {
     birthdate: z.string().min(1, "Enter your birthdate"),
     sex: z.enum(["male", "female"], { message: "Select your sex" }),
     address: z.string().trim().min(1, "Enter your complete address"),
-    contactNo: z.string().trim().min(1, "Enter your contact number"),
+    contactNo: phoneField("Enter your contact number"),
 
     school: z.string().trim().min(1, "Enter your school name"),
     course: z.string().trim().min(1, "Enter your course or strand"),
@@ -25,11 +42,11 @@ export function buildApplicationSchema(requireGwa) {
       : z.string().optional(),
 
     guardianName: z.string().trim().min(1, "Enter your parent/guardian's name"),
-    guardianContact: z.string().trim().min(1, "Enter your parent/guardian's contact number"),
+    guardianContact: phoneField("Enter your parent/guardian's contact number"),
 
     ewalletType: z.enum(["gcash", "maya"], { message: "Select GCash or Maya" }),
     ewalletName: z.string().trim().min(1, "Enter the e-wallet account name"),
-    ewalletNumber: z.string().trim().min(1, "Enter the e-wallet account number"),
+    ewalletNumber: phoneField("Enter the e-wallet account number"),
   });
 }
 

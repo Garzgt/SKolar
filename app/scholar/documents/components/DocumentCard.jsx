@@ -27,6 +27,7 @@ export default function DocumentCard({ docType, label, hint, document, applicati
   const inputRef = useRef(null);
   const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState(null);
+  const [isConfirmingReplace, setIsConfirmingReplace] = useState(false);
 
   const status = document?.status ?? "missing";
   const config = DOCUMENT_STATUS_CONFIG[status];
@@ -61,6 +62,22 @@ export default function DocumentCard({ docType, label, hint, document, applicati
     router.refresh();
   };
 
+  const handleUploadClick = () => {
+    // Already-verified files get an extra step: replacing one resets it to
+    // unreviewed (see uploadDocument()), so a scholar re-uploading by
+    // mistake shouldn't silently lose a Verified badge.
+    if (status === "verified") {
+      setIsConfirmingReplace(true);
+      return;
+    }
+    inputRef.current?.click();
+  };
+
+  const confirmReplace = () => {
+    setIsConfirmingReplace(false);
+    inputRef.current?.click();
+  };
+
   return (
     <div
       className={`${styles.card} ${styles[status]}`}
@@ -83,40 +100,60 @@ export default function DocumentCard({ docType, label, hint, document, applicati
 
         {error && <p className={styles.error}>{error}</p>}
 
-        <div className={styles.actions}>
-          {hasFile && document.viewUrl && (
-            <a
-              href={document.viewUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.viewLink}
-            >
-              <EyeIcon className={styles.actionIcon} />
-              View
-            </a>
-          )}
-          <button
-            type="button"
-            className={styles.uploadButton}
-            onClick={() => inputRef.current?.click()}
-            disabled={isUploading}
-          >
-            {isUploading ? (
-              <span className={styles.spinner} aria-hidden="true" />
-            ) : (
-              <UploadIcon className={styles.actionIcon} />
+        {isConfirmingReplace ? (
+          <div className={styles.confirmPanel}>
+            <p className={styles.confirmText}>
+              This file is already verified. Uploading a new one resets it for review. Continue?
+            </p>
+            <div className={styles.confirmActions}>
+              <button
+                type="button"
+                className={styles.cancelButton}
+                onClick={() => setIsConfirmingReplace(false)}
+              >
+                Cancel
+              </button>
+              <button type="button" className={styles.confirmButton} onClick={confirmReplace}>
+                Continue
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className={styles.actions}>
+            {hasFile && document.viewUrl && (
+              <a
+                href={document.viewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.viewLink}
+              >
+                <EyeIcon className={styles.actionIcon} />
+                View
+              </a>
             )}
-            {isUploading ? "Uploading…" : hasFile ? "Replace" : "Upload"}
-          </button>
-          <input
-            ref={inputRef}
-            type="file"
-            accept={ACCEPTED_TYPES}
-            className={styles.hiddenInput}
-            onChange={handleChange}
-            aria-label={`Upload ${label}`}
-          />
-        </div>
+            <button
+              type="button"
+              className={styles.uploadButton}
+              onClick={handleUploadClick}
+              disabled={isUploading}
+            >
+              {isUploading ? (
+                <span className={styles.spinner} aria-hidden="true" />
+              ) : (
+                <UploadIcon className={styles.actionIcon} />
+              )}
+              {isUploading ? "Uploading…" : hasFile ? "Replace" : "Upload"}
+            </button>
+          </div>
+        )}
+        <input
+          ref={inputRef}
+          type="file"
+          accept={ACCEPTED_TYPES}
+          className={styles.hiddenInput}
+          onChange={handleChange}
+          aria-label={`Upload ${label}`}
+        />
       </div>
     </div>
   );

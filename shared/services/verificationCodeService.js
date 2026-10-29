@@ -4,6 +4,13 @@ import { sendEmail } from "./emailService";
 import { confirmSignupEmail, resetPasswordEmail } from "./emailTemplates";
 
 const CODE_TTL_MINUTES = 15;
+// Matches the cooldown the "Resend code" buttons already show in the UI
+// (VerifyNotice.jsx / ForgotPasswordForm.jsx) - that cooldown only lived in
+// client-side React state, so reloading the page or resubmitting the
+// original request form (not the resend button) bypassed it entirely. This
+// enforces the same window server-side, for every path that sends a code.
+const RESEND_COOLDOWN_SECONDS = 5 * 60;
+const MAX_VERIFY_ATTEMPTS = 5;
 
 function generateSixDigitCode() {
   return String(Math.floor(100000 + Math.random() * 900000));
@@ -15,6 +22,24 @@ function buildEmailFor(purpose, code) {
 
 async function storeAndSendCode({ userId, email, purpose }) {
   const adminClient = createAdminClient();
+
+  const { data: recent } = await adminClient
+    .from("email_verification_codes")
+    .select("created_at")
+    .eq("email", email)
+    .eq("purpose", purpose)
+    .maybeSingle();
+
+  if (recent) {
+    const secondsSinceSent = (Date.now() - new Date(recent.created_at).getTime()) / 1000;
+    if (secondsSinceSent < RESEND_COOLDOWN_SECONDS) {
+      const minutesLeft = Math.ceil((RESEND_COOLDOWN_SECONDS - secondsSinceSent) / 60);
+      return {
+        error: `Please wait ${minutesLeft} more minute${minutesLeft === 1 ? "" : "s"} before requesting another code.`,
+      };
+    }
+  }
+
   const code = generateSixDigitCode();
   const expiresAt = new Date(Date.now() + CODE_TTL_MINUTES * 60 * 1000).toISOString();
 
@@ -107,11 +132,13 @@ export async function recoverPendingRegistration({ email }) {
 export async function verifyCode({ email, code, purpose = "signup" }) {
   const adminClient = createAdminClient();
 
+  // Looked up by email + purpose only (not the guessed code) so every wrong
+  // guess against the real pending code can be counted, not just dropped as
+  // "no match found".
   const { data: row } = await adminClient
     .from("email_verification_codes")
-    .select("id, user_id, expires_at")
+    .select("id, user_id, code, expires_at, attempts")
     .eq("email", email)
-    .eq("code", code)
     .eq("purpose", purpose)
     .maybeSingle();
 
@@ -121,6 +148,18 @@ export async function verifyCode({ email, code, purpose = "signup" }) {
 
   if (new Date(row.expires_at) < new Date()) {
     return { error: "That code has expired. Request a new one below." };
+  }
+
+  if (row.attempts >= MAX_VERIFY_ATTEMPTS) {
+    return { error: "Too many incorrect attempts. Request a new code below." };
+  }
+
+  if (row.code !== code) {
+    await adminClient
+      .from("email_verification_codes")
+      .update({ attempts: row.attempts + 1 })
+      .eq("id", row.id);
+    return { error: "That code is incorrect. Please try again." };
   }
 
   return { error: null, userId: row.user_id, codeRowId: row.id };

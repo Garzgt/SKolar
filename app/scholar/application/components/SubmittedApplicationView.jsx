@@ -2,11 +2,7 @@ import Link from "next/link";
 import Button from "@/shared/components/Button";
 import StatusBadge from "@/shared/components/StatusBadge";
 import { FolderIcon } from "@/shared/components/Icons";
-import {
-  APPLICATION_STATUS_TONE,
-  APPLICATION_STATUS_LABEL,
-  DOCUMENT_TYPES,
-} from "@/shared/lib/constants";
+import { APPLICATION_STATUS_TONE, APPLICATION_STATUS_LABEL } from "@/shared/lib/constants";
 import ApplicationSidebar from "./ApplicationSidebar";
 import styles from "./SubmittedApplicationView.module.css";
 
@@ -23,11 +19,14 @@ export default function SubmittedApplicationView({
   period,
   slotsLeft,
   documentsSubmitted,
+  requiredDocsTotal,
 }) {
-  const totalDocs = DOCUMENT_TYPES.length;
+  const totalDocs = requiredDocsTotal ?? 0;
   const docsPercent =
-    documentsSubmitted != null ? Math.round((documentsSubmitted / totalDocs) * 100) : 0;
-  const docsComplete = documentsSubmitted != null && documentsSubmitted >= totalDocs;
+    documentsSubmitted != null && totalDocs > 0
+      ? Math.round((documentsSubmitted / totalDocs) * 100)
+      : 0;
+  const docsComplete = documentsSubmitted != null && totalDocs > 0 && documentsSubmitted >= totalDocs;
 
   return (
     <div className={styles.layout}>

@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SKolar
 
-## Getting Started
+A web-based scholarship application, screening, and stipend disbursement system for the Sangguniang Kabataan (SK) of Barangay Sta. Lucia, Masantol, Pampanga.
 
-First, run the development server:
+Built as a PSU capstone project.
+
+## Stack
+
+- [Next.js](https://nextjs.org) (App Router, JavaScript, CSS Modules)
+- [Supabase](https://supabase.com) — Postgres, Auth, Storage, Realtime
+- [Xendit](https://xendit.co) — Payouts v3 (GCash/Maya stipend disbursement)
+- [Brevo](https://brevo.com) — transactional email (verification codes, password resets, disbursement notices)
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local   # then fill in real values - see below
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See `.env.example` for the full list with notes on where to find each value. In short:
 
-## Learn More
+| Variable | Source |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase → Project Settings → API |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API (server-only, never expose to the browser) |
+| `XENDIT_SECRET_KEY` | Xendit → Settings → API Keys |
+| `XENDIT_WEBHOOK_TOKEN` | Set by you — must match the verification token configured on the webhook in the Xendit Dashboard |
+| `BREVO_API_KEY` / `BREVO_SENDER_NAME` / `BREVO_SENDER_EMAIL` | Brevo → SMTP & API → API Keys |
 
-To learn more about Next.js, take a look at the following resources:
+## Database
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+SQL migrations live in `supabase/migrations/`, numbered in run order. Paste each one into Supabase's SQL Editor (Project → SQL Editor → New query → Run) — every file is written to be safe to re-run. `supabase/schema/SKolar.sql` is a plain reference dump of the live schema, not something to execute.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Roles
 
-## Deploy on Vercel
+- **Public visitor** — no account needed; sees the landing page, requirements, and announcements.
+- **Applicant / Scholar** — registers, applies, uploads documents, tracks status, receives stipend payouts.
+- **Super Admin** (SK Chairman) — manages periods, reviews applications, releases stipends, posts announcements. Promote a user to this role with:
+  ```sql
+  update profiles set role = 'super_admin'
+  where id = (select id from auth.users where email = 'your-email@example.com');
+  ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploying
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is linked to a Vercel project (`skolar`). Set the environment variables above in the Vercel project settings, then deploy from the `main` branch. The Xendit webhook (`/api/webhooks/xendit`) needs a publicly reachable URL, so it can only be registered in the Xendit Dashboard once deployed — until then, Admin Disbursements self-heals via polling on page load.

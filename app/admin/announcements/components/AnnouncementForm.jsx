@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Button from "@/shared/components/Button";
 import { announcementSchema } from "../services/announcementSchema";
@@ -20,10 +20,20 @@ function toFormState(announcement) {
 export default function AnnouncementForm({ announcement }) {
   const router = useRouter();
   const isEdit = Boolean(announcement);
+  const formRef = useRef(null);
   const [form, setForm] = useState(() => toFormState(announcement));
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
+
+  // Clicking Edit on a row far down a long list loaded this form above the
+  // fold with no scroll, so an admin editing an older announcement could
+  // easily miss that the form had changed at all.
+  useEffect(() => {
+    if (!isEdit) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    formRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }, [isEdit]);
 
   const setField = (key, value) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -63,7 +73,7 @@ export default function AnnouncementForm({ announcement }) {
   };
 
   return (
-    <form className={styles.card} onSubmit={handleSubmit}>
+    <form ref={formRef} className={styles.card} onSubmit={handleSubmit}>
       <h2 className={styles.cardHeading}>{isEdit ? "Edit Announcement" : "Post a New Announcement"}</h2>
 
       <div className={styles.field}>

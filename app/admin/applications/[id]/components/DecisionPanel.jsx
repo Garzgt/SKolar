@@ -16,6 +16,12 @@ const STATUS_OPTIONS = [
   "rejected",
 ];
 
+// Approve/reject are the two decisions that actually change a real
+// applicant's outcome (money eventually released, or a turned-down
+// application) - everything else is routine status progression an admin
+// can freely revise later, so only these two get a confirm step.
+const CONFIRM_REQUIRED_STATUSES = new Set(["approved", "rejected"]);
+
 function toLocalDateTimeInput(iso) {
   if (!iso) return "";
   const d = new Date(iso);
@@ -31,13 +37,16 @@ export default function DecisionPanel({ application }) {
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState(null);
   const [savedStatus, setSavedStatus] = useState(application.status);
+  const [isConfirming, setIsConfirming] = useState(false);
 
   const hasChanges =
     status !== savedStatus ||
     (status === "for_interview" && interviewAt !== toLocalDateTimeInput(application.interview_at)) ||
     (status === "rejected" && remarks !== (application.remarks ?? ""));
 
-  const handleSave = async () => {
+  const reasonMissing = status === "rejected" && remarks.trim().length === 0;
+
+  const performSave = async () => {
     setError(null);
     setIsSaving(true);
     const result = await decideApplication({
@@ -47,6 +56,7 @@ export default function DecisionPanel({ application }) {
       interviewAt,
     });
     setIsSaving(false);
+    setIsConfirming(false);
 
     if (result?.error) {
       setError(result.error);
@@ -54,6 +64,14 @@ export default function DecisionPanel({ application }) {
     }
     setSavedStatus(status);
     router.refresh();
+  };
+
+  const handleSaveClick = () => {
+    if (CONFIRM_REQUIRED_STATUSES.has(status)) {
+      setIsConfirming(true);
+      return;
+    }
+    performSave();
   };
 
   return (
@@ -111,6 +129,7 @@ export default function DecisionPanel({ application }) {
             value={remarks}
             onChange={(e) => setRemarks(e.target.value)}
           />
+          {reasonMissing && <p className={styles.hint}>Enter a reason to continue.</p>}
         </div>
       )}
 
@@ -120,14 +139,42 @@ export default function DecisionPanel({ application }) {
         </p>
       )}
 
-      <Button
-        variant="primary"
-        fullWidth
-        onClick={handleSave}
-        disabled={isSaving || !hasChanges}
-      >
-        {isSaving ? "Saving…" : "Save Decision"}
-      </Button>
+      {isConfirming ? (
+        <div className={styles.confirmPanel}>
+          <p className={styles.confirmText}>
+            {status === "approved"
+              ? "Approve this application? The applicant will be notified and becomes payable from Disbursements."
+              : "Reject this application? The applicant will be notified with the reason above."}
+          </p>
+          <div className={styles.confirmActions}>
+            <button
+              type="button"
+              className={styles.cancelButton}
+              onClick={() => setIsConfirming(false)}
+              disabled={isSaving}
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              className={status === "approved" ? styles.confirmApprove : styles.confirmReject}
+              onClick={performSave}
+              disabled={isSaving}
+            >
+              {isSaving ? "Saving…" : `Confirm ${status === "approved" ? "Approval" : "Rejection"}`}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <Button
+          variant="primary"
+          fullWidth
+          onClick={handleSaveClick}
+          disabled={isSaving || !hasChanges || reasonMissing}
+        >
+          Save Decision
+        </Button>
+      )}
     </div>
   );
 }

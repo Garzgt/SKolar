@@ -115,6 +115,26 @@ function mapToRow(input) {
   };
 }
 
+// The dashboard, Applications list, and every stats query in this app
+// assume exactly one period is ever open at a time - nothing actually
+// enforced that. If two periods' date ranges overlapped (even by
+// accident), the dashboard's counts would only reflect whichever period
+// opened most recently, silently hiding pending work in the other one.
+async function hasOverlappingPeriod(supabase, { openDate, closeDate, excludeId }) {
+  let query = supabase
+    .from("application_periods")
+    .select("id")
+    .lte("open_date", closeDate)
+    .gte("close_date", openDate);
+
+  if (excludeId) {
+    query = query.neq("id", excludeId);
+  }
+
+  const { data } = await query.limit(1);
+  return Boolean(data?.length);
+}
+
 export async function createPeriod(input) {
   const supabase = await createClient();
   const { error: authError } = await requireAdmin(supabase);
@@ -125,9 +145,16 @@ export async function createPeriod(input) {
     return { error: parsed.error.issues[0]?.message ?? "Please check the form for errors." };
   }
 
+  const row = mapToRow(parsed.data);
+  if (await hasOverlappingPeriod(supabase, { openDate: row.open_date, closeDate: row.close_date })) {
+    return {
+      error: "These dates overlap with an existing period. Only one period can be open at a time.",
+    };
+  }
+
   const { data, error } = await supabase
     .from("application_periods")
-    .insert(mapToRow(parsed.data))
+    .insert(row)
     .select("id")
     .single();
 
@@ -149,9 +176,18 @@ export async function updatePeriod(id, input) {
     return { error: parsed.error.issues[0]?.message ?? "Please check the form for errors." };
   }
 
+  const row = mapToRow(parsed.data);
+  if (
+    await hasOverlappingPeriod(supabase, { openDate: row.open_date, closeDate: row.close_date, excludeId: id })
+  ) {
+    return {
+      error: "These dates overlap with an existing period. Only one period can be open at a time.",
+    };
+  }
+
   const { error } = await supabase
     .from("application_periods")
-    .update(mapToRow(parsed.data))
+    .update(row)
     .eq("id", id);
 
   if (error) {

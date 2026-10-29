@@ -220,7 +220,7 @@ export async function disburseApplication({ applicationId, amount }) {
   const { data: application } = await supabase
     .from("applications")
     .select(
-      "id, status, ewallet_type, ewallet_name, ewallet_number, user_id, profiles(first_name, last_name, address)"
+      "id, period_id, status, ewallet_type, ewallet_name, ewallet_number, user_id, profiles(first_name, last_name, address)"
     )
     .eq("id", applicationId)
     .single();
@@ -229,20 +229,56 @@ export async function disburseApplication({ applicationId, amount }) {
     return { error: "This application isn't approved." };
   }
 
-  const { data: existing } = await supabase
-    .from("disbursements")
-    .select("status")
-    .eq("application_id", applicationId)
-    .in("status", ["pending", "success"])
-    .limit(1);
+  const { data: period } = await supabase
+    .from("application_periods")
+    .select("budget")
+    .eq("id", application.period_id)
+    .maybeSingle();
 
-  if (existing?.length) {
-    return {
-      error:
-        existing[0].status === "success"
-          ? "This scholar has already been paid."
-          : "A disbursement for this scholar is already in progress.",
-    };
+  if (period) {
+    const { data: periodApps } = await supabase
+      .from("applications")
+      .select("id")
+      .eq("period_id", application.period_id)
+      .eq("status", "approved");
+    const periodAppIds = (periodApps ?? []).map((a) => a.id);
+
+    let disbursedTotal = 0;
+    if (periodAppIds.length) {
+      const { data: successDisbursements } = await supabase
+        .from("disbursements")
+        .select("amount")
+        .in("application_id", periodAppIds)
+        .eq("status", "success");
+      disbursedTotal = (successDisbursements ?? []).reduce((sum, d) => sum + Number(d.amount), 0);
+    }
+
+    if (disbursedTotal + Number(amount) > Number(period.budget)) {
+      const budgetLeft = Math.max(Number(period.budget) - disbursedTotal, 0);
+      return {
+        error: `This would exceed the period's budget. ₱${budgetLeft.toLocaleString("en-PH")} remaining.`,
+      };
+    }
+  }
+
+  // Reserve the disbursement BEFORE calling Xendit, not after. The partial
+  // unique index on disbursements(application_id) where status in
+  // ('pending','success') makes this insert itself the race-proof check -
+  // two near-simultaneous clicks can no longer both pass a SELECT check and
+  // both reach Xendit before either has written a row; only one insert can
+  // ever win.
+  const { data: reserved, error: reserveError } = await supabase
+    .from("disbursements")
+    .insert({ application_id: applicationId, amount: Number(amount), status: "pending", released_by: user.id })
+    .select("id")
+    .single();
+
+  if (reserveError) {
+    if (reserveError.code === "23505") {
+      return { error: "A disbursement for this scholar is already in progress or completed." };
+    }
+    console.error("[adminDisbursementsService] Failed to reserve disbursement:", reserveError);
+    return { error: "Something went wrong. Please try again." };
   }
 
   const referenceId = `skolar-${applicationId}-${Date.now()}`;
@@ -262,20 +298,26 @@ export async function disburseApplication({ applicationId, amount }) {
     });
   } catch (err) {
     console.error("[adminDisbursementsService] Xendit payout failed:", err);
+    // Release the reservation so a retry isn't permanently blocked by the
+    // unique index - "failed" falls outside it, same as before this change.
+    await supabase
+      .from("disbursements")
+      .update({ status: "failed", failure_reason: err.message || "Xendit rejected the payout." })
+      .eq("id", reserved.id);
     return { error: err.message || "Xendit rejected the payout. Please try again." };
   }
 
-  const { error: insertError } = await supabase.from("disbursements").insert({
-    application_id: applicationId,
-    amount: Number(amount),
-    xendit_reference: payout.payoutId,
-    status: payout.status,
-    released_at: payout.status === "success" ? new Date().toISOString() : null,
-    released_by: user.id,
-  });
+  const { error: updateError } = await supabase
+    .from("disbursements")
+    .update({
+      xendit_reference: payout.payoutId,
+      status: payout.status,
+      released_at: payout.status === "success" ? new Date().toISOString() : null,
+    })
+    .eq("id", reserved.id);
 
-  if (insertError) {
-    console.error("[adminDisbursementsService] Failed to record disbursement:", insertError);
+  if (updateError) {
+    console.error("[adminDisbursementsService] Failed to update disbursement record:", updateError);
     return { error: "The payout was sent, but saving the record failed. Please refresh and check status." };
   }
 

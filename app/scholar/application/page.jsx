@@ -11,7 +11,7 @@ export const metadata = {
 export const instant = false;
 
 export default async function ApplicationPage() {
-  const { period, profile, application, slotsLeft, documentsSubmitted, eligible } =
+  const { period, profile, application, slotsLeft, documentsSubmitted, requiredDocsTotal, eligible } =
     await getApplicationFormData();
 
   if (period && eligible && application) {
@@ -21,6 +21,7 @@ export default async function ApplicationPage() {
         period={period}
         slotsLeft={slotsLeft}
         documentsSubmitted={documentsSubmitted}
+        requiredDocsTotal={requiredDocsTotal}
       />
     );
   }

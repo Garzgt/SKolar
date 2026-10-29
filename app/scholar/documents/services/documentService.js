@@ -2,7 +2,7 @@
 
 import { connection } from "next/server";
 import { createClient } from "@/shared/lib/supabase/server";
-import { DOCUMENT_TYPES } from "@/shared/lib/constants";
+import { DOCUMENT_TYPES, getRequiredDocumentTypes, calculateAge } from "@/shared/lib/constants";
 
 const DOCUMENT_TYPE_KEYS = new Set(DOCUMENT_TYPES.map((t) => t.key));
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
@@ -16,17 +16,25 @@ export async function getDocumentsData() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const { data: application } = await supabase
-    .from("applications")
-    .select("id, status")
-    .eq("user_id", user.id)
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
+  const [{ data: application }, { data: profile }] = await Promise.all([
+    supabase
+      .from("applications")
+      .select("id, status, application_periods(require_gwa)")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    supabase.from("profiles").select("birthdate").eq("id", user.id).single(),
+  ]);
 
   if (!application) {
-    return { application: null, documents: [] };
+    return { application: null, documents: [], requiredTypes: DOCUMENT_TYPES };
   }
+
+  const requiredTypes = getRequiredDocumentTypes({
+    age: calculateAge(profile?.birthdate),
+    requireGwa: application.application_periods?.require_gwa,
+  });
 
   const { data: docs } = await supabase
     .from("documents")
@@ -42,7 +50,7 @@ export async function getDocumentsData() {
     })
   );
 
-  return { application, documents };
+  return { application, documents, requiredTypes };
 }
 
 export async function uploadDocument(formData) {
@@ -102,9 +110,14 @@ export async function uploadDocument(formData) {
   const now = new Date().toISOString();
 
   if (existing) {
+    // A replacement is an unreviewed file until the admin looks at it again -
+    // without resetting these, fixing a "Needs Re-upload" file kept showing
+    // that same status and stale note (looked like the fix silently failed),
+    // and replacing an already-Verified file kept the green badge on
+    // content nobody had actually reviewed yet.
     const { error: updateError } = await supabase
       .from("documents")
-      .update({ file_path: path, uploaded_at: now })
+      .update({ file_path: path, uploaded_at: now, status: "uploaded", admin_note: null })
       .eq("id", existing.id);
     if (updateError) {
       console.error("[documentService] Failed to update document row:", updateError);

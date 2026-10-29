@@ -37,6 +37,10 @@ export const APPLICATION_STATUS_LABEL = {
   rejected: "Rejected",
 };
 
+// birth_cert intentionally isn't here - it's a valid doc_type at the
+// database level (see the documents table's check constraint) for
+// backward compatibility, but the landing page's Requirements checklist
+// never asked for one, so it was never a real requirement.
 export const DOCUMENT_TYPES = [
   { key: "valid_id", label: "Valid ID", hint: "Any government-issued ID with your photo." },
   { key: "voter_cert", label: "Voter's Certificate", hint: "Issued by COMELEC, if available." },
@@ -57,7 +61,6 @@ export const DOCUMENT_TYPES = [
   },
   { key: "photo", label: "2x2 ID Photo", hint: "Recent photo with a plain background." },
   { key: "report_card", label: "Report Card / Grade Slip", hint: "Your latest available grades." },
-  { key: "birth_cert", label: "Birth Certificate", hint: "PSA copy, if available." },
   {
     key: "guardian_consent",
     label: "Guardian Consent Form",
@@ -69,6 +72,33 @@ export const DOCUMENT_TYPES = [
     hint: "Government-issued ID of your parent or guardian.",
   },
 ];
+
+const GUARDIAN_DOC_KEYS = new Set(["guardian_consent", "guardian_id"]);
+
+export function calculateAge(birthdateIso) {
+  if (!birthdateIso) return null;
+  const birth = new Date(`${birthdateIso}T00:00:00`);
+  const today = new Date();
+  let age = today.getFullYear() - birth.getFullYear();
+  const monthDiff = today.getMonth() - birth.getMonth();
+  if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+    age -= 1;
+  }
+  return age;
+}
+
+// Mirrors exactly what the landing page's Requirements section promises:
+// Report Card only while a period's GWA rule is on, guardian paperwork only
+// for 15-17 year-olds. Everything else is required for every scholar. Used
+// on the scholar's own Documents page, the submitted-application summary,
+// and the admin review page, so all three always agree on the same count.
+export function getRequiredDocumentTypes({ age, requireGwa }) {
+  return DOCUMENT_TYPES.filter((doc) => {
+    if (doc.key === "report_card") return Boolean(requireGwa);
+    if (GUARDIAN_DOC_KEYS.has(doc.key)) return age != null && age >= 15 && age <= 17;
+    return true;
+  });
+}
 
 export const DOCUMENT_STATUS_CONFIG = {
   missing: { tone: "neutral", label: "Not uploaded" },

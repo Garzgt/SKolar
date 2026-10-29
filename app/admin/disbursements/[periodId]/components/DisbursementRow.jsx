@@ -114,6 +114,12 @@ export default function DisbursementRow({ application, index, stipendAmount }) {
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
             />
+            {Number(amount) > 0 && Number(amount) !== defaultAmount && (
+              <p className={styles.amountWarning}>
+                This differs from the standard stipend of {formatPeso(defaultAmount)} — double-check
+                before sending.
+              </p>
+            )}
           </div>
         )}
 

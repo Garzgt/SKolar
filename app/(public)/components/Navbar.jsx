@@ -8,7 +8,7 @@ import styles from "./Navbar.module.css";
 
 const LINKS = [
   { href: "#home", label: "Home" },
-  { href: "#about", label: "Scholarship Info" },
+  { href: "#eligibility", label: "Scholarship Info" },
   { href: "#requirements", label: "Requirements" },
   { href: "#faqs", label: "FAQs" },
 ];

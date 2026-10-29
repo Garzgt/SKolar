@@ -253,6 +253,14 @@
   border-color: var(--primary);
 }
 
+.amountWarning {
+  font-size: 0.78rem;
+  color: var(--warning);
+  background: var(--warning-light);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.55rem;
+}
+
 .error {
   font-size: 0.8rem;
   color: var(--danger);

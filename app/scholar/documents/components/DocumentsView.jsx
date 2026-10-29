@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { FolderIcon } from "@/shared/components/Icons";
-import { DOCUMENT_TYPES } from "@/shared/lib/constants";
 import DocumentCard from "./DocumentCard";
 import styles from "./DocumentsView.module.css";
 
-export default function DocumentsView({ application, documents }) {
+export default function DocumentsView({ application, documents, requiredTypes }) {
   if (!application) {
     return (
       <div className={styles.wrap}>
@@ -29,9 +28,10 @@ export default function DocumentsView({ application, documents }) {
   }
 
   const byType = new Map(documents.map((d) => [d.doc_type, d]));
-  const submittedCount = documents.length;
-  const totalCount = DOCUMENT_TYPES.length;
-  const progressPercent = Math.round((submittedCount / totalCount) * 100);
+  const requiredKeys = new Set(requiredTypes.map((t) => t.key));
+  const submittedCount = documents.filter((d) => requiredKeys.has(d.doc_type)).length;
+  const totalCount = requiredTypes.length;
+  const progressPercent = totalCount > 0 ? Math.round((submittedCount / totalCount) * 100) : 100;
 
   return (
     <div className={styles.wrap}>
@@ -55,7 +55,7 @@ export default function DocumentsView({ application, documents }) {
       </div>
 
       <div className={styles.grid}>
-        {DOCUMENT_TYPES.map((type, index) => (
+        {requiredTypes.map((type, index) => (
           <DocumentCard
             key={type.key}
             index={index}

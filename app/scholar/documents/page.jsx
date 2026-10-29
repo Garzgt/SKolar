@@ -10,7 +10,7 @@ export const metadata = {
 export const instant = false;
 
 export default async function DocumentsPage() {
-  const { application, documents } = await getDocumentsData();
+  const { application, documents, requiredTypes } = await getDocumentsData();
 
-  return <DocumentsView application={application} documents={documents} />;
+  return <DocumentsView application={application} documents={documents} requiredTypes={requiredTypes} />;
 }

@@ -3,6 +3,7 @@
 import { connection } from "next/server";
 import { createClient } from "@/shared/lib/supabase/server";
 import { createAdminClient } from "@/shared/lib/supabase/admin";
+import { getRequiredDocumentTypes, calculateAge } from "@/shared/lib/constants";
 import { buildApplicationSchema } from "./applicationSchema";
 
 function todayIso() {
@@ -52,6 +53,7 @@ export async function getApplicationFormData() {
   let application = null;
   let slotsLeft = null;
   let documentsSubmitted = null;
+  let requiredDocsTotal = null;
   let eligible = true;
 
   if (period) {
@@ -80,17 +82,24 @@ export async function getApplicationFormData() {
         .eq("status", "approved");
       slotsLeft = Math.max(period.slots - (approvedCount ?? 0), 0);
 
+      const requiredTypes = getRequiredDocumentTypes({
+        age: calculateAge(profile?.birthdate),
+        requireGwa: period.require_gwa,
+      });
+      requiredDocsTotal = requiredTypes.length;
+
       if (application) {
-        const { count: docsCount } = await supabase
+        const requiredKeys = new Set(requiredTypes.map((t) => t.key));
+        const { data: docRows } = await supabase
           .from("documents")
-          .select("id", { count: "exact", head: true })
+          .select("doc_type")
           .eq("application_id", application.id);
-        documentsSubmitted = docsCount ?? 0;
+        documentsSubmitted = (docRows ?? []).filter((d) => requiredKeys.has(d.doc_type)).length;
       }
     }
   }
 
-  return { period, profile, application, slotsLeft, documentsSubmitted, eligible };
+  return { period, profile, application, slotsLeft, documentsSubmitted, requiredDocsTotal, eligible };
 }
 
 export async function submitApplication(values) {
@@ -160,6 +169,12 @@ export async function submitApplication(values) {
   });
 
   if (appError) {
+    // 23505 = unique_violation - the database-level backstop for the
+    // check-then-insert race above (e.g. a double-click or a second open
+    // tab submitting at the same moment).
+    if (appError.code === "23505") {
+      return { error: "You've already submitted an application for this period." };
+    }
     console.error("[applicationService] Failed to insert application:", appError);
     return { error: "Something went wrong submitting your application. Please try again." };
   }
