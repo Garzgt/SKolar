@@ -91,25 +91,45 @@ export default function ApplicationForm({ period, profile, slotsLeft, eligible =
   }
 
   if (!eligible) {
+    const isNewOnlyPeriod = period.type === "new";
     return (
-      <div className={styles.closedWrap}>
-        <h1 className={styles.heading}>My Application</h1>
-        <div className={styles.closedCard}>
-          <div className={styles.closedIcon} aria-hidden="true">
-            <AlertCircleIcon />
-          </div>
-          <div>
-            <h2 className={styles.closedHeading}>Renewal Scholars Only</h2>
-            <p className={styles.closedText}>
-              This application round is open only to students who were already approved as a
-              scholar in an earlier period.
-            </p>
-            <p className={styles.closedHint}>
-              If you&apos;re applying for the first time, watch your Notifications for the next
-              New Applicants round.
-            </p>
+      <div className={styles.layout}>
+        <div className={styles.formColumn}>
+          <h1 className={styles.heading}>My Application</h1>
+          <p className={styles.subtext}>
+            {period.semester} {period.school_year}
+          </p>
+
+          <div className={styles.closedCard}>
+            <div className={styles.closedIcon} aria-hidden="true">
+              <AlertCircleIcon />
+            </div>
+            <div>
+              <h2 className={styles.closedHeading}>
+                {isNewOnlyPeriod ? "New Applicants Only" : "Renewal Scholars Only"}
+              </h2>
+              <p className={styles.closedText}>
+                {isNewOnlyPeriod
+                  ? "This application round is open only to students who haven't been approved as a scholar before."
+                  : "This application round is open only to students who were already approved as a scholar in an earlier period."}
+              </p>
+              <p className={styles.closedHint}>
+                {isNewOnlyPeriod
+                  ? "You're already an approved scholar - watch your Notifications for the next Renewal round."
+                  : "If you're applying for the first time, watch your Notifications for the next New Applicants round."}
+              </p>
+              <Button
+                variant="primary"
+                href={isNewOnlyPeriod ? "/scholar/payments" : "/scholar/dashboard"}
+                className={styles.closedAction}
+              >
+                {isNewOnlyPeriod ? "View My Payments" : "Back to Dashboard"}
+              </Button>
+            </div>
           </div>
         </div>
+
+        <ApplicationSidebar period={period} slotsLeft={slotsLeft} />
       </div>
     );
   }
@@ -123,11 +143,17 @@ export default function ApplicationForm({ period, profile, slotsLeft, eligible =
           </div>
           <h1 className={styles.heading}>Application submitted</h1>
           <p className={styles.subtext}>
-            Your application is now pending review. We&apos;ll notify you of any updates.
+            Your application is now pending review. Next, upload your required documents so it can
+            move forward.
           </p>
-          <Button variant="primary" onClick={() => router.push("/scholar/dashboard")}>
-            Back to Dashboard
-          </Button>
+          <div className={styles.successActions}>
+            <Button variant="primary" onClick={() => router.push("/scholar/documents")}>
+              Continue to Documents
+            </Button>
+            <Button variant="outline" onClick={() => router.push("/scholar/dashboard")}>
+              Back to Dashboard
+            </Button>
+          </div>
         </div>
 
         <ApplicationSidebar period={period} slotsLeft={slotsLeft} />

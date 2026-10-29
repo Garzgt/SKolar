@@ -57,9 +57,33 @@ export async function getApplicationFormData() {
   let eligible = true;
 
   if (period) {
+    const priorApproval = await hasPriorApproval(supabase, user.id);
     if (period.type === "renewal") {
-      eligible = await hasPriorApproval(supabase, user.id);
+      eligible = priorApproval;
+    } else if (period.type === "new") {
+      // A "New Applicants" period is for people who've never been approved
+      // before - an existing scholar re-applying here (instead of waiting
+      // for a Renewal round) would double up on the slot count and skip
+      // the renewal-specific review path.
+      eligible = !priorApproval;
     }
+
+    // Computed whether or not this scholar is eligible for the round - an
+    // approved scholar blocked from a New-only period, or a first-timer
+    // blocked from a Renewal-only one, still sees what's actually open
+    // (deadline, stipend, slots) via the sidebar, instead of a dead end.
+    //
+    // A non-admin scholar's own session can only see their own rows under
+    // RLS, so counting approved slots needs the service-role client -
+    // otherwise everyone but the Super Admin would see a count of (at most)
+    // 1, undercounting every other approved scholar.
+    const admin = createAdminClient();
+    const { count: approvedCount } = await admin
+      .from("applications")
+      .select("id", { count: "exact", head: true })
+      .eq("period_id", period.id)
+      .eq("status", "approved");
+    slotsLeft = Math.max(period.slots - (approvedCount ?? 0), 0);
 
     if (eligible) {
       const { data } = await supabase
@@ -69,18 +93,6 @@ export async function getApplicationFormData() {
         .eq("period_id", period.id)
         .maybeSingle();
       application = data;
-
-      // A non-admin scholar's own session can only see their own rows under
-      // RLS, so counting approved slots needs the service-role client -
-      // otherwise everyone but the Super Admin would see a count of (at
-      // most) 1, undercounting every other approved scholar.
-      const admin = createAdminClient();
-      const { count: approvedCount } = await admin
-        .from("applications")
-        .select("id", { count: "exact", head: true })
-        .eq("period_id", period.id)
-        .eq("status", "approved");
-      slotsLeft = Math.max(period.slots - (approvedCount ?? 0), 0);
 
       const requiredTypes = getRequiredDocumentTypes({
         age: calculateAge(profile?.birthdate),
@@ -115,6 +127,10 @@ export async function submitApplication(values) {
 
   if (period.type === "renewal" && !(await hasPriorApproval(supabase, user.id))) {
     return { error: "This round is only open to renewing scholars." };
+  }
+
+  if (period.type === "new" && (await hasPriorApproval(supabase, user.id))) {
+    return { error: "This round is only open to new applicants. Watch for the next renewal round." };
   }
 
   const { data: existing } = await supabase

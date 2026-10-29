@@ -10,9 +10,42 @@ import styles from "./PeriodForm.module.css";
 
 const SEMESTER_OPTIONS = ["1st Semester", "2nd Semester", "Summer"];
 
+// 2 years back (still editable) through 4 ahead (plannable in advance).
+function buildSchoolYearOptions(currentValue) {
+  const currentYear = new Date().getFullYear();
+  const options = [];
+  for (let offset = -2; offset <= 4; offset += 1) {
+    const start = currentYear + offset;
+    options.push(`${start}-${start + 1}`);
+  }
+  // An older/unusual value already on the record (e.g. legacy data) should
+  // never silently disappear from the dropdown just because it falls
+  // outside the normal generated window.
+  if (currentValue && !options.includes(currentValue)) {
+    options.unshift(currentValue);
+  }
+  return options;
+}
+
+function computeBudget(slots, stipendAmount) {
+  if (slots === "" || stipendAmount === "") return null;
+  const s = Number(slots);
+  const p = Number(stipendAmount);
+  if (!Number.isFinite(s) || !Number.isFinite(p)) return null;
+  return String(s * p);
+}
+
+// PH school years run roughly August-May, so before August we're still in
+// the school year that started the previous calendar year.
+function currentSchoolYearDefault() {
+  const now = new Date();
+  const startYear = now.getMonth() < 7 ? now.getFullYear() - 1 : now.getFullYear();
+  return `${startYear}-${startYear + 1}`;
+}
+
 function toFormState(period) {
   return {
-    schoolYear: period?.school_year ?? "",
+    schoolYear: period?.school_year ?? currentSchoolYearDefault(),
     semester: period?.semester ?? SEMESTER_OPTIONS[0],
     type: period?.type ?? "new",
     openDate: period?.open_date ?? "",
@@ -39,10 +72,42 @@ export default function PeriodForm({ period }) {
   const [errors, setErrors] = useState({});
   const [formError, setFormError] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
+  // An existing period already has a real saved budget that may deliberately
+  // differ from slots x stipend (e.g. a buffer) - only auto-sync it for a
+  // brand new period, or once the admin hasn't yet typed into Budget by hand.
+  const [budgetTouched, setBudgetTouched] = useState(isEdit);
+
+  const schoolYearOptions = buildSchoolYearOptions(form.schoolYear);
+
+  // Live feedback the moment both dates are picked, rather than only after
+  // a submit attempt fails periodSchema's closeDate >= openDate check.
+  const hasInvalidDateRange = Boolean(
+    form.openDate && form.closeDate && form.closeDate < form.openDate
+  );
 
   const setField = (key, value) => {
     setForm((prev) => ({ ...prev, [key]: value }));
     setErrors((prev) => ({ ...prev, [key]: undefined }));
+  };
+
+  // Slots/stipend changes keep Budget in sync until the admin edits it
+  // directly - setField alone can't do this since it only knows about one
+  // field at a time, and the computed value needs both.
+  const setFieldAndSyncBudget = (key, value) => {
+    setForm((prev) => {
+      const next = { ...prev, [key]: value };
+      if (!budgetTouched) {
+        const computed = computeBudget(next.slots, next.stipendAmount);
+        if (computed != null) next.budget = computed;
+      }
+      return next;
+    });
+    setErrors((prev) => ({ ...prev, [key]: undefined }));
+  };
+
+  const handleBudgetChange = (value) => {
+    setBudgetTouched(true);
+    setField("budget", value);
   };
 
   const handleSubmit = async (e) => {
@@ -81,13 +146,18 @@ export default function PeriodForm({ period }) {
           <label className={styles.label} htmlFor={`${idPrefix}school-year`}>
             School Year
           </label>
-          <input
+          <select
             id={`${idPrefix}school-year`}
-            className={styles.input}
-            placeholder="2025-2026"
+            className={styles.select}
             value={form.schoolYear}
             onChange={(e) => setField("schoolYear", e.target.value)}
-          />
+          >
+            {schoolYearOptions.map((year) => (
+              <option key={year} value={year}>
+                {year}
+              </option>
+            ))}
+          </select>
           {errors.schoolYear && <p className={styles.fieldError}>{errors.schoolYear}</p>}
         </div>
 
@@ -136,7 +206,7 @@ export default function PeriodForm({ period }) {
             min="1"
             className={styles.input}
             value={form.slots}
-            onChange={(e) => setField("slots", e.target.value)}
+            onChange={(e) => setFieldAndSyncBudget("slots", e.target.value)}
           />
           {errors.slots && <p className={styles.fieldError}>{errors.slots}</p>}
         </div>
@@ -166,7 +236,11 @@ export default function PeriodForm({ period }) {
             value={form.closeDate}
             onChange={(e) => setField("closeDate", e.target.value)}
           />
-          {errors.closeDate && <p className={styles.fieldError}>{errors.closeDate}</p>}
+          {hasInvalidDateRange ? (
+            <p className={styles.fieldError}>Close date can't be before the open date.</p>
+          ) : (
+            errors.closeDate && <p className={styles.fieldError}>{errors.closeDate}</p>
+          )}
         </div>
 
         <div className={styles.field}>
@@ -179,7 +253,7 @@ export default function PeriodForm({ period }) {
             min="0"
             className={styles.input}
             value={form.stipendAmount}
-            onChange={(e) => setField("stipendAmount", e.target.value)}
+            onChange={(e) => setFieldAndSyncBudget("stipendAmount", e.target.value)}
           />
           {errors.stipendAmount && <p className={styles.fieldError}>{errors.stipendAmount}</p>}
         </div>
@@ -194,8 +268,9 @@ export default function PeriodForm({ period }) {
             min="0"
             className={styles.input}
             value={form.budget}
-            onChange={(e) => setField("budget", e.target.value)}
+            onChange={(e) => handleBudgetChange(e.target.value)}
           />
+          <p className={styles.fieldHint}>Defaults to slots × stipend — edit to set a different amount.</p>
           {errors.budget && <p className={styles.fieldError}>{errors.budget}</p>}
         </div>
       </div>

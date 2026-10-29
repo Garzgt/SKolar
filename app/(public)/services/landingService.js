@@ -91,13 +91,16 @@ async function buildStatusBanner(period) {
     };
   }
 
-  const renewalNote = period.type === "renewal" ? " This round is for renewing scholars only." : "";
+  const typeNote =
+    period.type === "renewal"
+      ? " This round is for renewing scholars only."
+      : " This round is for new applicants only - already a scholar? Watch for the next renewal round.";
 
   return {
     status: PERIOD_STATUS.OPEN,
     text: `Applications are OPEN for ${formatPeriodLabel(period)}. Deadline: ${formatDate(
       period.close_date
-    )}.${renewalNote} ${slotsLeft} of ${period.slots} slots left.`,
+    )}.${typeNote} ${slotsLeft} of ${period.slots} slots left.`,
     slotsLeft,
     slotsTotal: period.slots,
     applyEnabled: true,

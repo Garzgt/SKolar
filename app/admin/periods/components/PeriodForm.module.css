@@ -84,6 +84,11 @@
   color: var(--danger);
 }
 
+.fieldHint {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
 .checkboxRow {
   display: flex;
   align-items: center;

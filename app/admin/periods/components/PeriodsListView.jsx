@@ -1,8 +1,13 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Button from "@/shared/components/Button";
 import StatusBadge from "@/shared/components/StatusBadge";
-import { PlusIcon, CalendarIcon } from "@/shared/components/Icons";
+import { PlusIcon, CalendarIcon, TrashIcon } from "@/shared/components/Icons";
 import { PERIOD_STATUS_TONE, PERIOD_STATUS_LABEL } from "@/shared/lib/constants";
+import DeletePeriodModal from "./DeletePeriodModal";
 import styles from "./PeriodsListView.module.css";
 
 function formatPeso(amount) {
@@ -22,6 +27,14 @@ function formatDate(isoDate) {
 }
 
 export default function PeriodsListView({ periods }) {
+  const router = useRouter();
+  const [periodToDelete, setPeriodToDelete] = useState(null);
+
+  const handleDeleted = () => {
+    setPeriodToDelete(null);
+    router.refresh();
+  };
+
   return (
     <div className={styles.wrap}>
       <div className={styles.headerRow}>
@@ -51,23 +64,25 @@ export default function PeriodsListView({ periods }) {
       ) : (
         <div className={styles.list}>
           {periods.map((period, index) => (
-            <Link
+            <div
               key={period.id}
-              href={`/admin/periods/${period.id}/edit`}
               className={styles.row}
               style={{ animationDelay: `${Math.min(index, 8) * 35}ms` }}
             >
-              <div className={styles.rowMain}>
-                <p className={styles.name}>
-                  {period.semester} {period.school_year}
-                  <span className={styles.typeTag}>{period.type === "new" ? "New" : "Renewal"}</span>
-                </p>
-                <p className={styles.meta}>
-                  {formatDate(period.open_date)} – {formatDate(period.close_date)} •{" "}
-                  {period.approvedCount}/{period.slots} slots filled • {formatPeso(period.stipend_amount)}{" "}
-                  stipend
-                </p>
-              </div>
+              <Link href={`/admin/periods/${period.id}/edit`} className={styles.rowLink}>
+                <div className={styles.rowMain}>
+                  <p className={styles.name}>
+                    {period.semester} {period.school_year}
+                    <span className={styles.typeTag}>{period.type === "new" ? "New" : "Renewal"}</span>
+                  </p>
+                  <p className={styles.meta}>
+                    {formatDate(period.open_date)} – {formatDate(period.close_date)} •{" "}
+                    {period.approvedCount}/{period.slots} slots filled • {formatPeso(period.stipend_amount)}{" "}
+                    stipend
+                  </p>
+                </div>
+              </Link>
+
               <div className={styles.rowSide}>
                 <StatusBadge tone={PERIOD_STATUS_TONE[period.status]}>
                   {PERIOD_STATUS_LABEL[period.status]}
@@ -75,10 +90,26 @@ export default function PeriodsListView({ periods }) {
                 <span className={styles.appCount}>
                   {period.totalApplications} application{period.totalApplications === 1 ? "" : "s"}
                 </span>
+                <button
+                  type="button"
+                  className={styles.deleteTrigger}
+                  onClick={() => setPeriodToDelete(period)}
+                  aria-label={`Delete ${period.semester} ${period.school_year}`}
+                >
+                  <TrashIcon className={styles.deleteIcon} />
+                </button>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
+      )}
+
+      {periodToDelete && (
+        <DeletePeriodModal
+          period={periodToDelete}
+          onClose={() => setPeriodToDelete(null)}
+          onDeleted={handleDeleted}
+        />
       )}
     </div>
   );

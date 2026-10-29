@@ -48,11 +48,7 @@ export default function DisbursementPeriodsListView({ periods }) {
                 </div>
 
                 <div className={styles.rowSide}>
-                  {unpaidCount > 0 && (
-                    <span className={styles.unpaidTag}>
-                      {unpaidCount} to pay
-                    </span>
-                  )}
+                  {unpaidCount > 0 && <span className={styles.unpaidTag}>{unpaidCount} to pay</span>}
                   <StatusBadge tone={PERIOD_STATUS_TONE[period.status]}>
                     {PERIOD_STATUS_LABEL[period.status]}
                   </StatusBadge>

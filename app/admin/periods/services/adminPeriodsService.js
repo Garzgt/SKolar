@@ -197,3 +197,48 @@ export async function updatePeriod(id, input) {
 
   return { error: null };
 }
+
+// What deleting this period would take with it - applications.period_id,
+// documents.application_id, and disbursements.application_id are all
+// ON DELETE CASCADE, so removing the period row removes every application,
+// document record, and payout tied to it (the scholar's own account/profile
+// is untouched - only data scoped to this specific period). Called before
+// showing the confirmation so the warning states real numbers, not a vague
+// "this can't be undone".
+export async function getPeriodDeleteImpact(id) {
+  const supabase = await createClient();
+  const { error: authError } = await requireAdmin(supabase);
+  if (authError) return { error: authError };
+
+  const { data: apps } = await supabase.from("applications").select("id").eq("period_id", id);
+  const appIds = (apps ?? []).map((a) => a.id);
+
+  let disbursedCount = 0;
+  let disbursedTotal = 0;
+  if (appIds.length) {
+    const { data: successDisbursements } = await supabase
+      .from("disbursements")
+      .select("amount")
+      .in("application_id", appIds)
+      .eq("status", "success");
+    disbursedCount = successDisbursements?.length ?? 0;
+    disbursedTotal = (successDisbursements ?? []).reduce((sum, d) => sum + Number(d.amount), 0);
+  }
+
+  return { error: null, applicationCount: appIds.length, disbursedCount, disbursedTotal };
+}
+
+export async function deletePeriod(id) {
+  const supabase = await createClient();
+  const { error: authError } = await requireAdmin(supabase);
+  if (authError) return { error: authError };
+
+  const { error } = await supabase.from("application_periods").delete().eq("id", id);
+
+  if (error) {
+    console.error("[adminPeriodsService] Failed to delete period:", error);
+    return { error: "Something went wrong deleting the period. Please try again." };
+  }
+
+  return { error: null };
+}

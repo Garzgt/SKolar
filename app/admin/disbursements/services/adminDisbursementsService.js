@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { createClient } from "@/shared/lib/supabase/server";
 import { createAdminClient } from "@/shared/lib/supabase/admin";
 import { notifyUser, notifyStipendDisbursed } from "@/shared/services/notificationService";
-import { createPayout, getPayout } from "@/shared/services/xenditService";
+import { createPayout, getPayout, isSimulationMode } from "@/shared/services/payoutService";
 import { PERIOD_STATUS } from "@/shared/lib/constants";
 
 const SIGNED_URL_TTL_SECONDS = 60 * 60;
@@ -41,7 +41,13 @@ function computePeriodStatus(period, approvedCount) {
 }
 
 async function reconcilePending(disbursement) {
-  if (disbursement.status !== "pending" || !disbursement.xendit_reference) return disbursement;
+  if (disbursement.status !== "pending") return disbursement;
+  // A real Xendit poll genuinely can't resolve a row with no reference to
+  // poll - but in simulation mode there's nothing to wait on at all, so a
+  // row stuck at "pending" with no reference (e.g. left over from before
+  // simulation mode was turned on) would otherwise sit there forever
+  // instead of ever resolving.
+  if (!disbursement.xendit_reference && !isSimulationMode) return disbursement;
 
   try {
     const result = await getPayout(disbursement.xendit_reference);
@@ -53,6 +59,9 @@ async function reconcilePending(disbursement) {
       failure_reason: result.status === "failed" ? result.failureReason : null,
       released_at: result.status === "success" ? new Date().toISOString() : null,
     };
+    if (!disbursement.xendit_reference && isSimulationMode) {
+      payload.xendit_reference = `mock_reconciled_${disbursement.id}`;
+    }
     await admin.from("disbursements").update(payload).eq("id", disbursement.id);
 
     if (result.status === "success" || result.status === "failed") {
