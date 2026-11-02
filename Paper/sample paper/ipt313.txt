@@ -1,0 +1,600 @@
+DON HONORIO VENTURA STATE UNIVERSITY                            0
+
+   PD ARCHIVES: AN INTEGRATED RANKING SYSTEM FOR
+PRESIDENT AND DIRECTOR'S LIST FOR DHVSU STO.TOMAS
+
+                     ____________________________
+
+                       A Project Proposal Presented to
+  the Faculty of the Integrated Programming and Technologies 1
+
+           DON HONORIO VENTURA STATE UNIVERSITY
+                            STO. TOMAS CAMPUS
+                            Sto. Tomas, Pampanga
+
+                     ____________________________
+
+       Prepared by:
+
+UZZIEL ANN G. JOVEN
+   JOVEN R. MICLAT
+
+FRANCIS JAY E. PUNO
+
+                            Submitted to:
+
+        Mr. Vernon Grace M. Maniago, LPT, MIT
+Instructor, Integrated Programming and Technologies 1
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                     1
+
+                           TABLE OF CONTENTS
+
+Title Page
+Table of Contents
+
+Introduction                                         1
+
+Objectives of the Study                              5
+
+Scope and Limitation                                 6
+
+Significance of the Study                            8
+
+Tools to Use for the Development of the System       9
+
+References                                           10
+
+Appendices
+
+Appendix A: Gantt Chart                              12
+
+Appendix B: Hardware and Software Specifications     13
+
+Appendix C: System Architecture                      14
+
+Appendix D: Wireframe                                15
+
+              COLLEGE OF COMPUTING STUDIES
+
+                                  STO. TOMAS CAMPUS
+        DON HONORIO VENTURA STATE UNIVERSITY                                          1
+
+INTRODUCTION
+
+It is essential to acknowledge and promote exceptional student success in
+
+the fast-paced academic environment of today. For students vying for these
+
+distinguished awards, the PD Archives has been developed to improve and
+
+simplify the application process. This novel approach lessens the administrative
+
+demands on the student council while streamlining the submission process and
+
+making  it    quicker  and                     more  effective.
+
+     Through intuitive features and instantaneous tracking, the system guarantees
+that it empowers the student council by offering comprehensive tools for
+application processing and management, enabling them to focus on recognizing
+academic accomplishment rather than being pinned down by paperwork while also
+ensuring the student applicants the accuracy and legitimacy of the ranking with the
+use of technology. Through the integration of these features, our system cultivates
+a recognition culture and develops inspiration among academic peers,
+guaranteeing that exceptional students obtain the recognition they deserve
+instantly.
+
+         (Rafique et al.,2023) According to Rafique et al, the need to increase
+efficiency in the domestic education system without sacrificing the need for
+international standards has led to the emergence of numerous university ranking
+systems at both the national and international levels. Systems that evaluate
+universities globally are crucial because they set the stage for competition in this
+era of globalization. Creating and assessing criteria is one way to cut down on the
+needless usage of conventional, ineffective indicators. The objective of this study
+is to systematically take advantage of global and national university ranking
+systems in terms of their relevance to national educational needs and their
+indicators. Two online qualitative focus groups with ten participants each are used
+in this study. A purposive selection of the participants was used, and a thematic
+analysis was conducted on the focus group's transcript data. According to the
+
+        COLLEGE OF COMPUTING STUDIES
+
+                            STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                   2
+
+findings, criteria such as digital presence and governance should be included in
+university rankings as they are not included in global ranking metrics. These results
+will direct the creation of a framework for university rankings that academic
+institutions and policymakers can use to enhance institutional performance.
+
+         (Akter et al.,2024) Another study examines and contrasts several university
+ranking systems, taking Bangladesh's peculiar circumstances into account. The
+importance of research in the knowledge-based economy and the growth of
+globalization have drawn a lot of attention to university rankings. However,
+disparities in ranking places result from the adoption of various criteria and
+procedures by various organizations. This study used a two-stage methodology.
+In the first stage, a thorough assessment of the literature was conducted with an
+emphasis on university rating systems and indicators that are used worldwide. This
+stage showed that the majority of ranking systems give the maximum weight
+(67.93%) to factors connected to research. The results from the first phase were
+then investigated using active ranking algorithms in the second phase. The study
+comes to the conclusion that a university's standing and competitiveness in the
+world are greatly influenced by its research output. Given Bangladesh's lesser
+publishing volume in comparison to other countries, it might be advantageous to
+implement a ranking system such as THEWUR or QS. This strategy could
+encourage research efforts in Bangladeshi universities and is in line with the global
+emphasis on research output.
+
+         Moreover, according to Yan,S.(2024) In higher education, university ranking
+systems are growing more and more important since they affect student decisions
+and the reputation of the institutions. The expanding influence of university ranking
+systems on student preference and institutional reputation is examined in this
+essay. Furthermore, the study offers a comprehensive evaluation of the
+advantages and disadvantages of university rating systems and challenges the
+validity and impartiality of the QS system. The report ends with suggestions for
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                   3
+
+how the ranking system might be improved going forward to better serve the
+requirements of students and educational institutions across the globe.
+
+         There have been various recent attempts to create university ranking
+systems. The extraordinary popularity of ranking systems was fueled by expanding
+competition and the demand for competitiveness as a result of globalization, the
+knowledge-based economy, and rising interest in information linked to higher
+education institutions due to increased population mobility. Numerous scholars
+and institutions have endeavored to create a ranking system by employing diverse
+approaches and concentrating on distinct standards. (Alma et al.,2016).
+
+         On the other hand, based on Shirin, A. (2023) The international academic
+community is becoming increasingly concerned about the issue of university
+rankings. A multitude of systems have been devised, employing disparate
+methodologies, in an attempt to effectively rank institutions. But it's crucial to
+remember that certain ranking systems have clear shortcomings, especially when
+it comes to the metrics they use. This paper presents a theoretical framework that
+facilitates the evaluation of research, academic, psychological, and environmental
+accomplishments at universities, with a focus on aligning university goals with
+sustainability principles.
+
+         Currently, student categorization and performance regression--both of
+which have significant drawbacks--are the two main approaches used in learning
+early warning. The level of detail in the student classification is insufficient. The
+performance regression cannot directly indicate a student's place in the class;
+instead, it provides an absolute score value. We will concentrate on ranking
+prediction, a unique learning early warning technique, to address the
+aforementioned drawbacks. To assess a student pair's ranking relationship, we
+suggest using the dual-student performance comparison model (Chen et al.,2022).
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                 4
+
+         According to (Qureshi et al.,2021) The use of data sources that are not
+publicly verified, subjective criteria, a limited focus on research productivity,
+regional biases, and other problems affect academic rankings. The goal of this
+research project is to improve the ranking process's credibility through the use of
+objective indicators derived from publicly vetted data sources.
+
+         (Alromaihi et al.,2022)Today more than ever, business schools play a
+critical role in creating social and economic value for a country. Business schools
+graduate their students to enter the job market in accordance with their degree
+requirements, hence promoting economic growth. This emphasizes even more
+how crucial business education is. COVID-19 erupted the global education sector
+at the end of 2019, along with other important industries. Higher education
+institutions (HEIs) were compelled by this to transition to digital learning, which
+came with a number of difficulties.
+
+         Ranking systems employ a variety of approaches, metrics, and data
+sources, with a primary focus on the caliber of research. The outcomes are crucial
+for stakeholders seeking to compare institutions throughout the globe. Ranking
+enhances a university's finances, recruiting, and worldwide reputation. Rankings
+are important, but they also have drawbacks and weaknesses that lead to debate
+and anxiety. An extensive analysis of ranking literature revealed concerns about
+the validity and integrity of research data given by universities. Additionally, it
+showed that subjective ranking techniques can yield inaccurate results, which
+reduces their usefulness for stakeholders. There are intrinsic problems in certain
+methodology that result in different rankings for the same institution in various
+rankings. Osama H. ( 2019).
+
+         (Vidyarthi et al.,2023) Information can be obtained through a variety of
+channels in the modern period, with the internet being the most widely used. This
+is one of the most valuable resources. These days, a number of public sector
+companies, government agencies, and corporations use the internet to
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                   5
+
+communicate with outside parties and to float and retrieve information. This makes
+the significance of online pages intrinsically subjective and dependent on the
+interests and comprehension of the reader. However, there is much more that can
+be objectively stated regarding the significance of individual webpages.
+
+OBJECTIVE OF THE STUDY
+
+    The primary objective of this study is to design and implement a web-based
+system that automates and optimizes the process of managing applications for
+President and Director's Lister recognition. Specifically, the system aims to:
+
+    1. Reduce the workload of the student council by automating repetitive tasks,
+         such as collecting, verifying, and processing student applications, thereby
+         allowing council members to focus on more strategic initiatives.
+
+    2. Enhance accuracy and transparency by minimizing human error through
+         automated validation and cross-referencing of student data with academic
+         records. This ensures that only qualified students are considered for the
+         honors.
+
+    3. Provide real-time status updates allowing students council to track the
+         real-time rankings of applicants, and automatically sorted in terms of their
+         departments.
+
+    4. Improve data security by storing sensitive information in a secure
+         database, accessible only by authorized personnel, to prevent data
+         breaches and ensure compliance with privacy regulations.
+
+    5. Facilitate reporting by generating reports on the number of applicants,
+         providing the student council with valuable insights.
+
+    6. Automatic GWA computation. Ensure an error-free computation as the
+         General Weighted Average is automatically computed after the user added
+         the course's grades, in which course titles are also automatically shown.
+
+    7. Ensure the legitimacy of inputted data. By utilizing physical scanners that
+         will be connected on the computer used, the grade sheet of the student
+         applicant can be scanned and added to the database. This scanned grade
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                    6
+
+sheet can be viewed through the applicant's info to ensure that the inputted
+grades are legitimate.
+
+    Overall, this system seeks to create a more efficient, reliable, and user-friendly
+solution that benefits both students and the student council, while also fostering a
+more organized approach to academic honors recognition.
+
+SCOPE
+
+         The scope of this system focuses on developing a platform that the student
+council will only use. Members of student councils and authorized staff will be able
+to administer and keep track of a list of students who meet the requirements to be
+placed on the President or Directors Lists based only on their academic
+performance according to the system. Members of the council will be able to
+manually enter and update student data, including grades, in order to determine
+which lister category is most appropriate.
+
+         The council will be able to update the lists instantly when new data becomes
+available since the system will separate between the two lister groups. Moreover,
+reports summarizing lister data by semester, academic year, or particular courses
+or programs can be generated using this functionality. Additionally, the student
+council will be able to securely manage the system with the help of the web-based
+platform's straightforward, user-friendly interface, with access limited to authorized
+users only. Since the student council is the only organization using the system
+internally, individual student accounts will not be needed.
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                   7
+
+LIMITATION
+
+         The PD Archives: An Integrated Ranking System for President and
+Director's List for DHVSU Sto. Tomas has a few limitations that define its
+operational scope. The system is specifically designed for use within the Sto.
+Tomas campus, making it less adaptable to other campuses or institutions without
+extensive modifications. The system's accuracy is highly dependent on the
+correctness of student data provided by the school administration, such as GWAs
+and identification numbers, which means any errors in this data could result in
+inaccurate rankings.
+
+         The system is configured to support the current grading policies of DHVSU
+Sto. Tomas. If the institution changes its grading scale or modifies the criteria for
+the President and Director's lists, the system will require updates to reflect these
+changes. Furthermore, as a web-based platform, the system is reliant on stable
+internet connectivity, which means access could be disrupted in case of network
+outages.
+
+         Despite having reporting features, the system's original purpose was to
+produce standard reports and carry out simple analysis pertaining to student
+rankings. Although effective for the system's primary function, it might not be
+optimized for future, more complicated or customized reporting requirements.
+These restrictions outline the system's existing capabilities and point out any areas
+that could need to be updated or improved as organizational needs change.
+
+            COLLEGE OF COMPUTING STUDIES
+
+                                STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                   8
+
+SIGNIFICANCE OF THE STUDY
+
+The results of the study will benefit the following:
+
+         DHVSU Sto. Tomas Student Council - The computer system offers
+several important advantages by giving the student council an effective platform to
+manage and arrange the lists of President and Directors Listers. The system will
+improve the accuracy and timeliness of student ranking. This streamlining of the
+process will free up time for council members and minimize potential errors
+associated with manual list keeping or scattered record management practices.
+
+         Students - By ensuring the legitimacy of the student ranking, it will foster
+fairness and encourages student motivation, as the recognition of their
+achievements is done in a consistent and reliable manner.
+
+         Future Researchers - This system provides a model for similar institutions
+looking to enhance their student ranking system. It will serve as a prototype that
+other schools could adopt or further develop for their own internal management,
+creating a more widespread impact on how academic achievements are
+recognized.
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                             9
+
+Tools to Use for the Development of the System
+
+1. HTML & CSS
+    - These will be use to structure and design the website.
+
+2. Javascript
+    - Javascript will be use in order to make the website more attractive and
+         interactive to use.
+
+3. PHP
+    - PHP will be use as the server side programming language that will
+         handle mostly the backend and database stuff.
+
+4. Visual Studio Code
+    - Visual Studio Code will be the IDE to be used.
+
+5. Figma
+    - Figma is used to designed the user interface of the website.
+
+6. Scanner
+    - A scanner will be the hardware component to be use in order to scan
+         the needed grade sheet and transfer it to the website and database.
+
+7. Laravel is a PHP framework that will be used for the server side of the
+    website.
+
+8. Vue - Vue is a JavaScript framework that will be used to build and develop
+    the front-end side of the website. It will be used on top of standard HTML,
+    CSS and JavaScript.
+
+9. MySQL - MySQL will be used for the database of the website.
+10. Bootstrap - Boostrap is a CSS Framework that will be used to make the
+
+    website more responsive.
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                               10
+
+REFERENCES
+
+Rafique et al.,2023. Exploring the role of ranking systems towards university
+performance improvement: A focus group-based study
+
+         https://www.sciencedirect.com/science/article/pii/S2405844023081124
+
+Akter et al.,2024. Evaluation of University Ranking System to Propose a Model for
+Bangladeshi Universities
+
+         https://www.researchgate.net/publication/383932306_Evaluation_of_
+         Univesity_Ranking_System_to_Propose_a_Model_for_Bangladeshi_
+         Universities
+Yan,S.(2024) . An analysis of university ranking systems with a focus on QS
+
+https://www.researchgate.net/publication/383382139_An_analysis_of
+_university_ranking_systems_with_a_focus_on_QS
+
+Alma et al.,2016. University Ranking Systems and Proposal of a Theoretical
+Framework for Ranking of Turkish Universities: A Case of Management
+Departments
+
+         https://www.researchgate.net/publication/311357934_University_Ran
+         king_Systems_and_Proposal_of_a_Theoretical_Framework_for_Ran
+         king_of_Turkish_Universities_A_Case_of_Management_Department
+         s
+
+Shirin, A. (2023).Revolutionizing University Rankings: A Multidimensional
+Framework Incorporating New Indicators for True Excellence; A Comparative
+Study
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                               11
+
+https://www.researchgate.net/publication/377931210_Revolutionizing
+_University_Rankings_A_Multidimensional_Framework_Incorporatin
+g_New_Indicators_for_True_Excellence_A_Comparative_Study
+
+Chen et al.,2022.Predicting Student Rankings Based on the Dual-Student
+Performance Comparison Model
+
+         https://www.researchgate.net/publication/362588233_Predicting_Stu
+
+         dent_Rankings_Based_on_the_Dual-Student_Performance_Compari
+
+         son_Model
+
+Qureshi et al.,2021. OpenRank ­ a novel approach to rank universities using
+objective and publicly verifiable data sources
+
+         https://www.researchgate.net/publication/348145306_OpenRank_-
+         _a_novel_approach_to_rank_universities_using_objective_and_publ
+         icly_verifiable_data_sources
+
+Osama H.(2019)Critical Treatise on University Ranking Systems
+
+         https://www.scirp.org/journal/paperinformation?paperid=96845
+
+Alromaihi et al.,2022. The Impact of Digitizing Business Education on the Quality
+of Education During COVID-19 Pandemic: The Role of International Accreditation
+Bodies
+
+         https://link.springer.com/chapter/10.1007/978-3-030-99000-8_19
+Vidyarthi et al.,2023.Power rank: An interactive web page ranking algorithm
+
+         https://www.sciencedirect.com/science/article/abs/pii/S006524582100070
+         X
+
+                      COLLEGE OF COMPUTING STUDIES
+
+                                                  STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY   12
+
+     APPENDIX A:
+    GANTT CHART
+
+Figure 1. Gantt Chart
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                          13
+
+                        APPENDIX B:
+HARDWARE AND SOFTWARE SPECIFICATION
+
+TABLE 1. Hardware and Software Specifications
+
+Component         Minimum      Recommended
+Windows Version   Windows 10   Windows 11
+RAM               4gb          8gb
+Internal Storage  120gb        120gb
+Chipset core      4 Quad Core  8 Octa core
+Scanner                        Epson
+
+Table 1. shows the hardware and software specifications, the components such
+as the Windows Version, RAM, Internal Storage and Chipset Core. The minimum
+and recommended required on the designated component is indicated
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                14
+
+        APPENDIX C:
+SYSTEM ARCHITECTURE
+
+Figure 2. System Architecture
+
+The Admin users will use the web browser to input data in the system thru the
+web browser and all the details will go to the web server, and the web server will
+then store this data in the database. Consequently, the database can give the
+data to the web server, and the web server will put this data on the web browser
+wherein the admin user can access and view the data.
+
+                      COLLEGE OF COMPUTING STUDIES
+
+                                                  STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY     15
+
+    APPENDIX D:
+    WIREFRAME
+
+Figure 3. Wireframe
+
+    Landing page (if not logged in yet)
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY   16
+
+                   Log in page
+
+             Admin's Dashboard
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY       17
+
+         Ranking list page per department
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY       18
+
+         Ranking list page per department
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY       19
+
+         Ranking list page per department
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY       20
+
+         Ranking list page per department
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY   21
+
+                    Top 25 list page
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY   22
+
+                 Adding new applicant
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY      23
+
+           Viewing applicant information
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY      24
+
+             Generating certificate page
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY   25
+
+Reports page
+
+                      Sample report
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY   26
+
+                      Settings page
+
+COLLEGE OF COMPUTING STUDIES
+
+                    STO. TOMAS CAMPUS
+

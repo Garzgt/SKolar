@@ -1,0 +1,319 @@
+
+DON HONORIO VENTURA STATE UNIVERSITY 
+COLLEGE OF COMPUTING STUDIES 
+Sto. Tomas Campus 
+WEB-BASED SK ONLINE SCHOLARSHIP AND PAYMENT MANAGEMENT SYSTEM FOR BARANGAY STA. LUCIA, MASANTOL, PAMPANGA 
+
+A Project Proposal Presented to the 
+Faculty of the Integrated Programming and Technologies 1
+ PAMPANGA STATE UNIVERSITY 
+STO. TOMAS CAMPUS
+ Sto. Tomas, Pampanga 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+TABLE OF CONTENTS 
+
+Title Page
+Table of Contents
+
+
+Introduction 
+2
+Objectives of the Study 
+4
+Scope and Limitation 
+4
+Significance of the Study 
+5
+Tools to Use for the Development of the System
+ 6
+References 
+10
+
+
+
+Appendices 
+12
+Appendix A: Gantt Chart 
+13
+Appendix B: Hardware and Software Specifications
+ 14
+Appendix C: System Architecture 
+15
+Appendix D: WireFrame 
+16
+2
+
+
+
+
+INTRODUCTION 
+Educational financial assistance provided by the Sangguniang Kabataan (SK) is a vital resource for young residents of Barangay Sta. Lucia, Masantol, Pampanga. Currently, the scholarship program relies on manual workflows where students submit physical copies of requirements such as Certificates of Indigency, report cards, and enrollment forms. This traditional method leads to delayed processing times, difficulty in tracking application statuses, and potential errors during evaluation. 
+Furthermore, distributing cash allowances in person presents logistical challenges and safety risks for both SK officials and student beneficiaries. To solve these operational issues, we propose the Web-Based SK Online Scholarship and Payment Management System. This project provides an online portal where students can submit their documents digitally and track their application progress. It also equips SK administrators with tools to screen applicants efficiently, enforce eligibility criteria, and release stipend payouts directly through digital e-wallets like GCash and Maya. 
+
+OBJECTIVES OF THE STUDY 
+The main objective of this study is to design, develop, and evaluate a web-based portal to streamline scholarship operations for Barangay Sta. Lucia. Specifically, the project aims to: 
+1.  
+Digitize and Simplify Application Workflows: Provide an online portal where student applicants can create profiles, submit required documents ( Certificate of Indigency, grades, enrollment forms), and monitor their application status in real time. 
+2.  
+Automate Applicant Screening and Grade Evaluation: Develop an administrative dashboard for SK officials to review submissions, verify digital credentials, eligibility criteria, and process semester-by-semester scholar renewals. 
+3.  
+Integrate Electronic Disbursement and Payment Gateway Services: Implement a secure digital payment module (via GCash, Maya, or QR Ph standards through HitPay) to automate stipend releases and issue digital transaction receipts for accounting transparency. 
+4.  
+Establish a Centralized and Compliant Database: Secure student profiles and transaction histories using Role-Based Access Control (RBAC) in accordance with the Data Privacy Act of 2012 (RA 10173). 
+
+5. Enhance Communication via Automated Alerts: Deploy multi-channel notifications (system 
+dashboard, SMS, and email) to inform students about application progress, approval statuses, and releases. 
+  
+
+
+
+
+
+
+
+
+
+
+
+
+SCOPE AND LIMITATION 
+This study focuses on developing a web-based system for the SK Council and student residents of Barangay Sta. Lucia, Masantol, Pampanga. 
+
+Youth Applicants: Students living in Barangay Sta. Lucia can register an account, fill out application forms, track their application progress, and upload the necessary requirements:  
+◦  
+Official National ID (Physical PhilID, paper ePhilID, or Digital ID via the eGovPH app). ◦  
+Barangay Voter's ID or COMELEC/Barangay Voter's Certification. 
+◦  
+Soft copy of an e-wallet QR code (GCash/Maya) with a clearly visible registered mobile number. 
+◦  
+Academic proof (Report Card/GWA or Certificate of Enrollment). 
+◦  
+Barangay Certificate of Indigency. 
+SK Officials and Administrative Users: The SK Chairman, SK Secretary, SK Councilors, and 
+•  
+authorized representatives can review incoming applications, check uploaded documents against local master lists, verify GWA eligibility, approve or reject applications, and handle scholar renewals. 
+Online Financial Disbursement & Reporting: 
+SK administrators can transfer stipends directly using the scholar's uploaded QR code and mobile number. Every successful payout automatically generates a digital receipt and reference log. Reports such as scholar rosters and budget summaries can be generated for ABYIP and COA auditing requirements. 
+Study Limitations 
+1.  
+Geographic and Document Limits: The system strictly serves registered youth residents of Barangay Sta. Lucia, Masantol, Pampanga. Applications with incomplete or unverified documents will not be processed. 
+2.  
+Mobile Wallet Verification: Student applicants are responsible for ensuring their e-wallet details and QR codes are accurate and fully verified. SK officials are not liable for delayed or failed disbursements caused by incorrect mobile numbers or blurry QR code uploads. 
+3.  
+Internet Dependency: As a web-based platform, both students and SK administrators require an active internet connection to access the system. System accessibility may be temporarily affected during local power outages or network disruptions in Masantol, Pampanga. 
+Third-Party Payment Gateways: Payout delivery speed and transaction limits depend on the 
+4.  
+operational uptime and API policies of external providers (GCash/Maya). Any transaction fees charged by external channels follow the provider's terms and SK budget policies. 
+5.  
+Physical Document Cross-Checking: Although document submission is online, SK officials must still cross-reference submitted credentials against official physical barangay records or COMELEC master lists when necessary.
+ 
+6.  
+Financial Function Boundaries: Financial features are limited exclusively to scholarship stipend disbursements and internal grant tracking; the system does not handle general barangay financial accounting or non-scholarship SK budget allocations. 
+4
+SIGNIFICANCE OF THE STUDY 
+The completion of this project will directly benefit the following stakeholders: 
+•  
+Student Applicants / Youth Residents: Provides a convenient online portal to submit requirements, monitor status without visiting the barangay hall, and receive stipends safely via e-wallets. •  
+Sangguniang Kabataan (SK) Officials: Automates screening and grade evaluation, reduces manual paperwork, and streamlines stipend distribution with clear digital logs. 
+•  
+Barangay Council & Local Government: Promotes transparency and financial accountability in managing youth funds. 
+Commission on Audit (COA) & Oversight Bodies: Simplifies auditing through automated 
+•  
+disbursement reports and accurate record keeping. 
+•  
+Future Researchers: Serves as a reference model for digitizing local academic grant systems in other barangays. 
+TOOLS TO USE FOR THE DEVELOPMENT OF THE SYSTEM 
+The system will be developed using the following technologies and tools: 
+Software Tools: 
+ 
+1. Front-End Web Technologies: HTML, CSS, JavaScript, and Bootstrap for building a responsive user interface. 
+
+2. Back-End Development: PHP / Node.js for server-side logic and processing API requests. 
+3. Database Management System: MySQL / PostgreSQL for storing student profiles and transaction logs. 
+
+4. Payment Gateway Integration: HitPay API (supporting GCash, Maya, and QR Ph) for e-wallet disbursements. 
+ 
+5. Development Tools: Visual Studio Code (IDE), XAMPP (Local Web Server), and Git/GitHub (Version Control). 
+Hardware Tools: 
+•  
+Development Laptops/PCs with Intel Core i5 / Ryzen 5 processors and at least 8GB RAM. •  
+Mobile Smartphones (Android ) for testing system responsiveness and QR code payouts. 
+REFERENCES 
+Republic Act No. 10173. (2012). Data Privacy Act of 2012. Official Gazette of the Republic of the Philippines.  
+Republic Act No. 10742. (2015). Sangguniang Kabataan Reform Act of 2015. Official Gazette of the Republic of the Philippines.  
+
+Republic Act No. 11032. (2018). Ease of Doing Business and Efficient Government Service Delivery Act of 2018. Official Gazette of the Republic of the Philippines.  
+
+Mediskolar: a Web-Based Scholarship Management System with Profile Analysis Using Analytical Hierarchy Process (AHP) and Decision Tree Algorithm for Marikina City. 2024
+
+Development of a comprehensive scholarship and grants management system (SchoGMS) for state universities and colleges (2025)
+
+
+APPENDICES 
+Appendix A: Gantt Chart 
+The project development schedule is outlined below across a 16-week timeline: 
+Project Phase / Task 
+Weeks 1-4 
+Weeks 5-8 
+Weeks 9-12 
+Weeks 13-16
+System Planning & Requirements Gathering 
+Completed 
+ 
+
+
+UI/UX Design & Wireframing 
+
+In Progress 
+
+
+Front-End & Back-End Development 
+
+
+In Progress 
+
+Payment Gateway & API Integration 
+
+
+In Progress 
+
+System Testing, ISO Evaluation & Deployment 
+
+
+
+Scheduled
+
+
+Appendix B: Hardware and Software Specifications 
+Component 
+Minimum Requirement 
+Recommended Requirement
+Operating System 
+Windows 10 
+Windows 11
+Processor (CPU) 
+Dual-Core 2.0 GHz 
+Quad-Core 2.5 GHz or higher
+System Memory (RAM) 
+8 GB RAM 
+8 GB RAM or higher
+Storage Space 
+256 GB SSD 
+512 GB SSD
+Web Browser 
+Google Chrome
+Chrome 
+Internet Connection 
+at least 5 Mbps 
+4g/5g
+
+
+Appendix C: System Architecture 
+The proposed system utilizes a standard 3-Tier Architecture: 
+•  
+Client Tier (User Interface): A responsive web application accessible via desktop or mobile web browsers (built with HTML, CSS, JavaScript) used by student applicants and SK administrators. Application Tier (Server / Business Logic): The central application server that processes user 
+•  
+registration, document submission workflows, eligibility evaluation rules, and integrations with third party payment gateways (Maya / GCash API). 
+•  
+Database Tier (Data Storage): A secure database server responsible for storing encrypted student profiles, application status logs, and financial transaction reference logs. 
+7
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Appendix D: WireFrame 
+The detailed UI Wireframe blueprint for the SK Online Scholarship and Payment Management System of Barangay Sta. Lucia, Masantol, Pampanga is illustrated below: 
+
+
+
+FIGURE 1: 
+center160020
+
+
+
+
+
+
+
+
+
+The scholarship sees the application status, scholarship amount, payment status, and next update
+.
+
+FIGURE 2:
+The scholar enters personal information and proceeds to the next step.
+
+
+FIGURE 3:
+The scholar uploads the necessary identification, academic records, and other required 
+documents before submitting the application.
+
+
+FIGURE 4:
+The scholar tracks the application status, such as Pending Review, Approved, Rejected,  
+or Interview Schedule. 
+
+
+FIGURE 5:
+Once the scholarship payment is processed, the scholar can view the payment
+Details and download the receipt.
+
+
+FIGURE 6:
+The administrator views and manages the list of scholars, including their
+Personal information and application status
+FIGURE 7:
+The administrator monitors the scholarship budget, total expenses, remaining funds,
+And downloads a report.

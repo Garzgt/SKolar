@@ -1,0 +1,713 @@
+           DON HONORIO VENTURA STATE UNIVERSITY
+
+DocQueue-Go: A Barangay Document Requisition System for San Matias,
+                                    Sto. Tomas, Pampanga
+
+                             ____________________________
+
+                               A Project Proposal Presented to
+          the Faculty of the Integrated Programming and Technologies 1
+
+                   DON HONORIO VENTURA STATE UNIVERSITY
+                                    STO. TOMAS CAMPUS
+                                     Sto. Tomas, Pampanga
+
+                             ____________________________
+
+                                            Prepared by:
+                                        Mireiza B. Cavan
+                              Keeshia Anne Gabrielle N. Edra
+                                      James L. Pamintuan
+
+                                            Submitted to:
+                        Mr. Vernon Grace M. Maniago, LPT, MIT
+               Instructor, Integrated Programming and Technologies 1
+
+       COLLEGE OF COMPUTING STUDIES
+
+                                         STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY
+
+                           TABLE OF CONTENTS
+
+Title Page
+Table of Contents
+
+Introduction                                      2
+
+Objectives of the Study                           4
+
+Scope and Limitation                              4
+
+Significance of the Study                         5
+
+Tools to Use for the Development of the System    6
+
+References                                        10
+
+Appendices                                        12
+
+Appendix A: Gantt Chart                           13
+
+Appendix B: Hardware and Software Specifications  14
+
+Appendix C: System Architecture                   15
+
+Appendix D: WireFrame                             16
+
+COLLEGE OF COMPUTING STUDIES
+
+                               STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                 2
+
+INTRODUCTION
+
+         Barangays play a vital role in the development and progress of a country,
+requiring careful attention and improvement (Taruc, Martin, Olipas, & Alegado,
+2023). As one of the most essential functioning units of the Philippine
+government, barangays provide critical services and documents needed for daily
+transactions such as scholarship applications, legal matters, and other personal
+requirements. However, despite their importance, many barangays still rely on
+outdated, inefficient queueing systems.
+
+         Inefficient queueing systems in traditional barangays often lead to long
+waiting times, frustration among residents, and poor utilization of resources.
+These frustrations are evident in the experiences of many individuals. As
+described by Chris (2019), "Standard nightmare waiting time usually goes like
+this: You arrive, and after you give your name at the front desk, maybe you are
+handed a bunch of forms to fill out (some of them may or may not be relevant to
+your reason for being there), and you are told to line up or wait until your
+name/number is called. It might be in a few hours or months, and it could take
+forever." This scenario highlights the need for innovative solutions to improve
+service delivery and ensure timely processing of documents.
+
+         Officials tasked with handling barangay operations face challenges in
+meeting these demands efficiently (Himo et al., 2022). The growing adoption of
+digital technologies has transformed the way services are managed and
+delivered in many sectors, including government. Digital tools and systems have
+the potential to increase productivity and improve service efficiency. According to
+the Digital Adoption team (2023), "Digital technology as electronic tools, devices,
+systems, and resources organizations utilize as they process or store data and
+complete many other functions, increasing employee productivity and efficiency."
+Intud (2021) emphasizes the importance of implementing hybrid information
+management systems in barangays to promote fairness and efficiency,
+
+COLLEGE OF COMPUTING STUDIES
+
+                               STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                  3
+
+addressing queueing issues and enhancing the overall experience for residents.
+
+         Kiosk-based systems have emerged as an effective solution to streamline
+services and improve citizen satisfaction. Research by Nandardhane (2021) on
+e-kiosks in Ramtek Tehsil demonstrates how kiosks provide quick access to
+services, enhancing their availability and accessibility. Similarly, Elgammal (2023)
+highlights how awareness kiosks in Egypt facilitated access to essential services
+for over 20,000 individuals in underprivileged areas, promoting sustainable
+development. In a similar vein, Balti et al. (2024) conducted a comprehensive
+examination of Smart City technologies, focusing on the design and
+implementation of a Multi-Service Smart Kiosk in Tunisia.The study concludes
+that smart kiosks can significantly contribute to the evolution of Smart Cities by
+improving public service delivery and engaging citizens in the technological
+transformation of their urban environments.
+
+         Recognizing these challenges and opportunities, DocQueue-Go has been
+developed as a self-service kiosk solution to revolutionize queueing systems in
+barangays. The kiosk aims to enhance service delivery by providing faster
+access to essential documents, eliminating manual queuing, and preventing
+favoritism or bias in processing services. This system will improve interactions
+between residents and barangay staff by streamlining processes, leading to
+greater resident satisfaction and more efficient governance.
+
+         The need for digital transformation in local governments has been
+underscored by Senator Sonny Angara (2020), who called for the appointment of
+dedicated Information and Communications Technology Officers (ICTOs) to lead
+modernization efforts. As barangays move toward adopting digital solutions, self-
+service kiosks can play a key role in transforming service delivery. Pacheco et al.
+(2020) found that kiosks in healthcare settings significantly reduced crowding and
+improved user experience, with most users completing tasks independently.
+These findings highlight the importance of user-friendly design in creating
+
+COLLEGE OF COMPUTING STUDIES
+
+                               STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                  4
+
+effective systems for public services.
+
+         The DocQueue-Go system aims to address the limitations of traditional
+queueing systems by leveraging modern technologies to provide seamless
+access to barangay services. With a focus on efficiency, usability, and fairness,
+the system aspires to foster greater community engagement and improve
+governance in Barangay San Matias. By streamlining administrative processes,
+DocQueue-Go will not only enhance service delivery but also contribute to the
+digital transformation of barangay operations, ultimately raising resident
+satisfaction and creating a more inclusive, efficient community service platform.
+
+Objectives of the study
+
+         The objectives of this study focused on assessing the effectiveness of the
+DocQueue-Go implementation in barangay San Matias Sto. Tomas Pampanga,
+particularly in ensuring organized queuing for residents seeking documents. This
+study aims to evaluate the efficiency of the queuing system and the ability of it to
+streamline document-related services just like barangay clearance and residency
+certificates. Through these, we aim to improve resident satisfaction and enhance
+the service delivery within the barangay.
+
+Scope and Limitation of the Study
+
+         This study examines the implementation and efficiency of DocQueue-Go
+in Barangay San Matias Sto. Tomas Pampanga. The system is designed to
+streamline the process of obtaining document-related services by automatically
+generating a queuing slip number upon submission of necessary information for
+their requested document. Residents will wait be called by their given queuing
+numbers, and to be flashed on the screen monitor, signaling them to proceed to
+the administrative counter for the final process and claiming their requested
+document. It focuses primarily on requests for documents within Barangay San
+
+COLLEGE OF COMPUTING STUDIES
+
+                               STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                     5
+
+Matias, excluding other services such as criminal cases and health-related
+inquiries or community events.
+
+         However, some limitations exist in this study. Firstly, this study mainly
+focuses on the barangay San Matias, which limits the findings applicability to
+other places or barangays with differing administrative systems and community
+dynamics. Secondly, it focuses solely on the queue or queuing system for
+document-related requests and does not cover the broader range of services of
+the barangay such as health services, criminal cases, and community programs.
+Moreover, this may not adequately represent residents' wants and preferences
+owing to the fact that it is only focused on document-related requests such as
+Barangay Clearance, Certificate of Indigency, Barangay Certification of
+Residency, Barangay Certificate of Good Moral Character, Barangay Business
+Clearance/Permit, Certificate of Solo Parent, Certificate of First Time Job Seeker,
+and Endorsement Letter.
+
+Significance of the Study
+
+         The significance of this study lies in its potential to address inefficiencies
+within the queuing system for document-related service requests in barangay
+San Matias Sto. Tomas Pampanga. The implementation of a barangay
+management system using kiosk queuing and printing technology represents a
+significant advancement in local governance. This innovative approach has the
+potential to revolutionize how barangay transactions and services are handled.
+The advantages of this system reach multiple stakeholders:
+
+Barangay Residents. The use of the DocQueue-Go Kiosk will greatly improve
+the effectiveness and ease of using the services related to documents. The
+community members will be able to wait for their turn in an orderly manner and
+receive services without any favoritism, thus increasing their satisfaction with the
+services provided by the barangay.
+
+COLLEGE OF COMPUTING STUDIES
+
+                               STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                 6
+
+Barangay Officials and Staff. The barangay officials and staff will be able to
+experience the benefits of the new system through the reduction of the workload
+and the simplification of the processes. The kiosk system will also eliminate
+many of the routine tasks that the staff has to perform, which means that they will
+be able to devote more time to other tasks and become more efficient. It will also
+minimize the probability of making wrong and biased decisions in service
+provision.
+Future Researchers. The study will also benefit the future researchers who will
+have the same line of interest as this material could be used in conducting further
+study.
+
+Tools to use for the development of the system:
+
+Software Tools:
+
+1. Visual Studio 2022
+               Function: Integrated Development Environment (IDE) for building,
+
+       debugging, and deploying applications using VB.NET and C++.
+               Role: It will serve as the primary platform where both the front-end
+
+       (VB.NET) and system logic (C++) will be developed, debugged, and tested.
+
+2. MySQL
+               Function: Relational Database Management System (RDBMS).
+               Role: MySQL will be used to store and manage system data,
+
+       including user information, queue numbers, and logs of transactions. It will
+       also handle queries from the system for real-time data access and updates.
+
+3. SpaceDesk
+                 Function: Remote access software that allows control and screen
+
+       mirroring between devices.
+
+COLLEGE OF COMPUTING STUDIES
+
+                               STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                 7
+
+         Role: SpaceDesk will be used to mirror the kiosk laptop screen to
+the tablet, allowing users to interact with the kiosk from the tablet interface.
+This ensures that the tablet acts as an extension of the kiosk.
+
+4. Windows 10/11
+                 Function: Operating System (OS) for laptops
+                 Role: Both Windows 10 and 11 will serve as the base operating
+
+       systems for the laptops. These OS versions provide compatibility with
+       essential software (Visual Studio, MySQL, SpaceDesk) and manage the
+       hardware resources needed for the system's operation.
+
+5. iOS 16/ Android 10
+                 Function: Operating System (OS) for the tablet.
+                 Role: Depending on the tablet hardware, either iOS 16 or Android
+
+       10 will be the operating system for the tablet used in the kiosk. These OS
+       versions will provide compatibility with SpaceDesk for screen mirroring and
+       ensure smooth interaction between the tablet and the kiosk system.
+6. VB.NET
+
+                 Function: Programming language used for developing the front-end,
+       interface, and basic system functions.
+
+                 Role: VB.NET will handle the user interface, simple workflows, and
+       non-performance-critical tasks such as form submissions, input validation,
+       and queue management.
+
+Hardware Tools:
+
+1. Admin Laptop
+                 Function: Main system controller.
+                 Role: This laptop will handle all administrative tasks, such as
+
+       managing the queue, updating system settings, and communicating with
+       the database.
+
+        COLLEGE OF COMPUTING STUDIES
+
+                                           STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                    8
+
+2. Kiosk Laptop
+                 Function: Primary interface for kiosk users.
+                 Role: This laptop will focus on the kiosk where all the barangay
+
+       document services offered will be displayed. It will be connected to the
+       tablet via SpaceDesk for screen mirroring, allowing users to interact with
+       the system. The laptop will handle the display of queue numbers, manage
+       the user interface for selecting services, and connect to the network for
+       real-time data retrieval and document processing.
+
+3. Tablet (for Kiosk)
+                 Function: Mirroring interface for the kiosk.
+                 Role: The tablet will serve as the user input device at the kiosk,
+
+       interacting with the mirrored laptop screen to input details and manage
+       transactions in the queuing system.
+
+4. LAN Cable
+                 Function: Physical network connection for peer-to-peer
+
+       communication.
+                 Role: The LAN cable will provide a direct connection between the
+
+       kiosk and admin laptops, enabling secure and fast communication without
+       reliance on wireless networks.
+
+5. Monitor (for Queue Number Display)
+                 Function: Display for showing current queue numbers.
+                 Role: The monitor will be placed in a visible location to display the
+
+       queue number for users, ensuring they know when they are next in line.
+
+6. Speaker (for Queue Number Announcement)
+                 Function: Audio device for announcements.
+
+COLLEGE OF COMPUTING STUDIES
+
+                               STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                    9
+
+         Role: The speaker will be used to announce the current queue
+number audibly, helping users to be aware of when they are called.
+
+7. Thermal Printer (for Queue Number Printing)
+                 Function: A printer that uses heat to transfer ink onto paper without
+
+       using ink cartridges.
+                 Role: The thermal printer will be used to print queue numbers on
+
+       small receipt-like tickets, making the process efficient and cost-effective. It
+       is ideal for high-speed printing in queuing systems.
+
+8. Standard Printer
+                 Function: Document printing device.
+                 Role: This printer will handle the printing of all completed
+
+       transaction documents
+
+COLLEGE OF COMPUTING STUDIES
+
+                               STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                  10
+
+References
+
+ Chris. (2019, November 8). Kiosks & Queuing Systems: a natural partnership.
+     Advanced Kiosks. Retrieved from https://advancedkiosks.com/kiosks-
+     queuing-systems-a-naturalpartnership/
+
+ Angara, S. M. (2021, January 22). The digital transition could start at the
+     LGU level. BusinessMirror. Retrieved from
+     https://businessmirror.com.ph/2021/01/22/the-digital-transition-could-start-at-
+     the-lgu-level/
+
+ Intud, R. B. (2021). Design and Implementation of a Hybrid Barangay
+     Information Management System. Retrieved from
+     https://www.academia.edu/48982666/Design_and_Implementation_of_a_Hy
+     brid_Barangay_Information_Management_System
+
+ Nandardhane, P. (2021). E-Governance: A Framework of E-Kiosks in
+     Ramtek Tehsil of Nagpur District (Maharashtra State). Retrieved from
+     https://kaashcapd.com/wp-content/uploads/2020/01/01FP_IJEED2.pdf
+
+ Pacheco, P., Santos, F., Coimbra, J., Oliveira, E., & Rodrigues, N. F. (2020).
+     Designing Effective User Interface Experiences for a Self-Service Kiosk to
+     Reduce Emergency Department Crowding. 2020 IEEE 8th International
+     Conference on Serious Games and Applications for Health (SeGAH), 1-8.
+     Retrieved from
+     https://www.researchgate.net/publication/343345751_Descning_Effective_Us
+     er_Interface_Experiences_for_a_Self-
+     Service_Kiosk_to_Reduce_Emergency_Department_Crowding
+
+ Himo, A. J. J., Medina, A. G. M., Santos, J. M., Servito, J. G., & Alegado, R.
+     T. (2022, December 6). Community Request Queue Management System for
+     Local Government Unit of Cabanatuan City (thesis). Retrieved from
+     https://issuu.com/warse/docs/ijatcse091162022?fbclid=IwZXh0bgNhZW0CM
+     TAAAR3RvDGTkrfsBmC9mcElLiT6LvolAmDf3qQptafC_DZOte1QCOQrC8C
+     bAc_aem_ASuoSmuCFI82EQfx_yNkRQamvI3_TpWFmaGukUyQdn-dz-
+     hbXWsEAeGjbDvzU59V3rpMLPoC60ralQ4m8ICpTl
+
+COLLEGE OF COMPUTING STUDIES
+
+                               STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                               11
+
+ Elgammal, N. M. (2023). The Impact of Awareness Kiosks (Ethics Kiosks) on
+     Achieving Sustainable Development in Egyptian Society. Journal of
+     Sustainable Development, 16(3), 1-18. Retrieved from
+     https://pdfs.semanticscholar.org/30ff/f500f259e83e23996c858dc31b1ded37e
+     959.pdf
+
+ Taruc, F. S., Martin, T. A. S., Olipas, C. N. P., & Alegado, R. T. (2023). Docu-
+     Go: The Development and Assessment of a Web-Based Barangay
+     Document Requesting System. Retrieved from
+     https://www.researchgate.net/profile/Cris-Norman-
+     Olipas/publication/372079349_Docu-
+     Go_The_Development_and_Assessment_of_a_Web-
+     _Based_Barangay_Document_Requesting_System/links/64a3fc94b9ed6874
+     a5f621ce/Docu-Go-The-Development-and-Assessment-of-a-Web-Based-
+     Barangay-Document-Requesting-System.pdf?origin=publication_detail
+
+ Team, D. A. (2023, April 21). What is digital technology? Digital Adoption.
+     Retrieved from https://www.digital-adoption.com/what-is-digital-technology/
+
+ Balti, A., Lakhoua, M. N., & Sayadi, M. (2024). Overview of Smart City
+     Technologies: A Case Study of Designing a Multi-Service Smart Kiosk for
+     Citizens. Retrieved from
+     https://www.iaras.org/iaras/filedownloads/ijc/2024/006-0002(2024).pdf
+
+COLLEGE OF COMPUTING STUDIES
+
+                               STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY              12
+
+Appendices
+
+COLLEGE OF COMPUTING STUDIES
+
+                               STO. TOMAS CAMPUS
+              DON HONORIO VENTURA STATE UNIVERSITY                                       13
+
+Appendix A: Gantt Chart
+
+              Week Week Week Week Week Week Week Week Week Week Week Week
+
+                  1      2      3      4      5      6      7      8      9  10 11 12
+
+              9-16 9-23 9-30 10-07 10-14 10-21 10-27 11-03 11-10 11-17 11-23 11-30
+
+              to     to     to     to     to     to     to     to     to     to  to  to
+
+              9-22 9-29 10-06 10-13 10-20 10-27 11-02 11-09 11-16 11-23 11-30 ---
+
+Approval of
+
+Concept
+
+System
+Planning
+
+Completion
+of System
+Plan
+
+System
+Designing
+
+System
+Developing
+
+System
+Testing
+
+System
+Presentation
+
+System
+Maintenance
+
+         COLLEGE OF COMPUTING STUDIES
+
+                                        STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                   14
+
+Appendix B: Hardware and Software Specifications
+
+                    Hardware Specification
+
+                    ADMIN AND KIOSK
+
+Minimum                                     Recommended
+
+Windows 10                                        Windows 11
+
+Processor ­ Intel Core i5 7th Generation  Processor ­ Intel Core i5 7th Generation or
+                                                               Higher
+
+8.00 GB (useable memory)                  16.00 GB (useable memory)
+
+64 ­ bit operating system, x64 ­ based    64 ­ bit operating system, x64 ­ based
+                 processor                                 processor
+
+                    TABLET FOR KIOSK
+
+Minimum                                     Recommended
+
+10" inches (1640x2360)                    10" inches (1640x2360) or higher
+
+4.00 GB (useable memory)                  4.00 GB (useable memory) or higher
+
+64 GB (useable storage)                   64 GB (useable storage) or higher
+
+iOS 162 or Android 10                     iOS 16 above or Android 10 or higher
+
+                              NETWORK
+
+Minimum                                     Recommended
+
+Lan cable (Straight through)              Lan cable (Straight through)
+
+                    Software Specification
+
+Minimum                                     Recommended
+
+Visual Studio 2022                        Visual Studio 2022 or above
+
+MySQL Query Browser v8.31                 MySQL Query Browser v8.31 or above
+
+XAMPP v3.3.0                              XAMPP v3.3.0 or above
+
+SpaceDesk                                   SpaceDesk or above
+
+COLLEGE OF COMPUTING STUDIES
+
+                               STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY              15
+
+Appendix C: System Architecture
+
+COLLEGE OF COMPUTING STUDIES
+
+                               STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                             16
+
+Appendix D: Wireframe
+    A. Kiosk Layout
+
+                         FIGURE 1: Initial interface of the Kiosk
+         Figure 1 displays the initial interface of the Kiosk that residents
+encounter upon arriving at the barangay. The initial interface of the Kiosk
+prominently features a button labeled "Click to Start." This intuitive button
+serves as the gateway for users to begin their interaction with the system. By
+clicking this button, residents are seamlessly directed to the next step, where
+they can access various services and information tailored to their needs.
+
+                            FIGURE 2: Terms and Conditions
+         Figure 2 shows important information about data privacy, user conduct,
+and the guidelines for utilizing the kiosk effectively. Users must review and
+agree to these terms before proceeding, promoting transparency and a secure
+experience for everyone interacting with the system.
+
+      COLLEGE OF COMPUTING STUDIES
+
+                                         STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                17
+
+                          FIGURE 3: Resident's Categorization
+         Figure 3 displays a form prompting users to identify if they are a senior
+citizen, person with a disability (PWD), or pregnant individual. This information
+allows the kiosk to tailor its services to meet the specific needs of these
+groups, ensuring inclusive support for all residents.
+
+                          FIGURE 4: Document Type Selection
+         Figure 4 lets users select their desired barangay services by clicking a
+button, simplifying access to the services they need.
+       COLLEGE OF COMPUTING STUDIES
+
+                                         STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                              18
+
+                                                                 Submit
+
+                     FIGURE 5: Resident's Personal information
+         Figure 5 features a scrollable form for users to input their basic
+personal information. It includes a "Submit" button to confirm their entries and
+a "Cancel" button for users who wish to exit without submitting.
+
+      COLLEGE OF COMPUTING STUDIES
+
+                                         STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                               19
+
+P1
+
+                            FIGURE 6: Queue Number Prompt
+
+         Figure 6 appears after users click the "Submit" button in Figure 5. It
+informs users of their assigned queue number and notifies them that their
+queue number slip will be automatically printed.
+
+Your Queue Number is  Your Queue Number is
+
+  P1                    N1
+
+                           FIGURE 7: Queue Number Receipt
+
+         Figure 7 features the queue number receipt printed by a thermal printer,
+which includes a unique code. Codes starting with "P" (e.g., P1, P2) designate
+users in the priority category, while codes beginning with "N" (e.g., N1, N2) are
+for those in the normal category. This system helps efficiently organize and
+prioritize service for all residents.
+
+COLLEGE OF COMPUTING STUDIES
+
+                               STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                           20
+
+B. Admin System
+
+                               FIGURE 8: Admin Login form
+
+         Figure 8 shows the login form for administrators to access the admin
+system. Admins can enter their credentials to securely manage and oversee
+the kiosk operations, ensuring efficient service delivery and system
+maintenance.
+
+               FIGURE 9: Main page of admin System (Dashboard)
+
+         Figure 9 presents the main page of the admin system, featuring the
+Dashboard. This interface displays the total number of approved, declined,
+and pending requests from residents. Each panel is clickable, allowing
+administrators to easily access detailed information and manage resident
+requests efficiently.
+
+           COLLEGE OF COMPUTING STUDIES
+
+                                              STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                              21
+
+                               FIGURE 10: Pending Request
+
+         Figure 10 showcases the list of pending requests, featuring action
+buttons for "Call," "Decline," and "Approve." This layout enables administrators
+to quickly and effectively manage resident requests, facilitating prompt
+decision-making and service delivery.
+
+                               FIGURE 11: Approve Request
+         Figure 11 presents a list of approved requests, showcasing the
+residents whose applications have been successfully processed. This focused
+display allows administrators to easily review and track all approved cases,
+enhancing overall management efficiency.
+
+      COLLEGE OF COMPUTING STUDIES
+
+                                        STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                 22
+
+                                 FIGURE 12: Declined Request
+           Figure 12 presents a list of declined requests, showcasing the residents
+  whose applications have not been successfully processed. This focused
+  display allows administrators to easily review and track all declined cases,
+  enhancing overall management efficiency.
+
+          FIGURE 13: Residents Profile (With Criminal Records Only)
+         Figure 13 displays a list of residents with criminal records, including
+those with pending cases and those found guilty. This record, sourced from
+the Philippine National Police (PNP), includes an "Add Resident's Profile"
+button, allowing administrators to easily add new entries to the list of criminal
+
+       COLLEGE OF COMPUTING STUDIES
+
+                                         STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                              23
+
+          FIGURE 14: Residents Profile (With Criminal Records Only)
+         Figure 14 allows the admin to input basic information about a criminal.
+This form includes fields for essential details, such as name, age, and nature
+of the offense, along with "Save" and "Cancel" buttons. The "Save" button
+ensures that the information is recorded, while the "Cancel" button allows the
+admin to exit without making changes.
+
+                          FIGURE 15: Admin's Account Settings
+          Figure 15 displays the information of the admin currently logged in,
+ including their name, role, and contact details. It features an "Edit" button,
+ enabling the admin to update their information and change their password as
+ needed.
+        COLLEGE OF COMPUTING STUDIES
+
+                                           STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                                   24
+
+                     FIGURE 16: Edit Admin's Account Settings
+         Figure 16 appears when the admin clicks the "Edit" button in Figure 15.
+This interface allows the admin to modify their information, including name,
+role, and contact details, as well as update their password. It features "Cancel"
+and "Save" buttons, enabling the admin to either exit without changes or save
+their updates, ensuring a smooth and efficient editing process.
+
+                                FIGURE 17: Printing of Document
+             Figure 17 is displayed when the "Approve" button in Figure 10 is
+    clicked. This interface allows the admin to print the barangay document
+    requested by the resident. It features text boxes displaying the resident's data,
+    along with an "Edit" button that enables the admin to modify the information as
+    needed before printing the document.
+           COLLEGE OF COMPUTING STUDIES
+
+                                              STO. TOMAS CAMPUS
+DON HONORIO VENTURA STATE UNIVERSITY                                       25
+
+                             FIGURE 18: Editing of Document
+
+         Figure 18 allows the admin to edit the documents related to the
+resident's request. This interface features text fields for modifying the
+document content, along with "Cancel" and "Save" buttons. The "Cancel"
+button allows the admin to exit without saving changes, while the "Save"
+button ensures that all updates are recorded.
+
+COLLEGE OF COMPUTING STUDIES
+
+                               STO. TOMAS CAMPUS
+
