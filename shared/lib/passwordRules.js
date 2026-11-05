@@ -15,3 +15,17 @@ export const PASSWORD_RULES = [
   { label: "One number", test: (v) => /[0-9]/.test(v) },
   { label: "One special character", test: (v) => /[^a-zA-Z0-9]/.test(v) },
 ];
+
+// Shared by every "change your password" form in the app (scholar profile,
+// Kagawad profile, Chairman settings, the forced-first-login change page) -
+// one schema instead of four copies that could silently drift apart.
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Enter your current password"),
+    newPassword: passwordSchema,
+    confirmNewPassword: z.string(),
+  })
+  .refine((data) => data.newPassword === data.confirmNewPassword, {
+    message: "Passwords don't match",
+    path: ["confirmNewPassword"],
+  });

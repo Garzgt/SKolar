@@ -1,6 +1,6 @@
 import ProfileInfoForm from "./components/ProfileInfoForm";
-import ChangePasswordForm from "./components/ChangePasswordForm";
-import { getProfileData } from "./services/profileService";
+import ChangePasswordForm from "@/shared/components/ChangePasswordForm";
+import { getProfileData, changePassword } from "./services/profileService";
 import styles from "./page.module.css";
 
 export const metadata = {
@@ -21,7 +21,7 @@ export default async function ScholarProfilePage() {
 
       <div className={styles.sections}>
         <ProfileInfoForm profile={profile} email={email} />
-        <ChangePasswordForm />
+        <ChangePasswordForm action={changePassword} />
       </div>
     </div>
   );

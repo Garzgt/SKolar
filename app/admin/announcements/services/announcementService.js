@@ -2,26 +2,8 @@
 
 import { connection } from "next/server";
 import { createClient } from "@/shared/lib/supabase/server";
+import { requireRole, ROLE } from "@/shared/lib/auth";
 import { announcementSchema } from "./announcementSchema";
-
-async function requireAdmin(supabase) {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { error: "You must be logged in." };
-
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .single();
-
-  if (profile?.role !== "super_admin") {
-    return { error: "You don't have permission to do this." };
-  }
-
-  return { user };
-}
 
 export async function getAnnouncementsList() {
   await connection();
@@ -41,8 +23,8 @@ export async function getAnnouncementDetail(id) {
 
 export async function createAnnouncement(input) {
   const supabase = await createClient();
-  const { user, error: authError } = await requireAdmin(supabase);
-  if (authError) return { error: authError };
+  const { user, error: authError } = await requireRole(supabase, [ROLE.CHAIRMAN]);
+  if (authError) return { error: "You don't have permission to do this." };
 
   const parsed = announcementSchema.safeParse(input);
   if (!parsed.success) {
@@ -73,8 +55,8 @@ export async function createAnnouncement(input) {
 
 export async function updateAnnouncement(id, input) {
   const supabase = await createClient();
-  const { error: authError } = await requireAdmin(supabase);
-  if (authError) return { error: authError };
+  const { error: authError } = await requireRole(supabase, [ROLE.CHAIRMAN]);
+  if (authError) return { error: "You don't have permission to do this." };
 
   const parsed = announcementSchema.safeParse(input);
   if (!parsed.success) {
@@ -106,8 +88,8 @@ export async function updateAnnouncement(id, input) {
 
 export async function setAnnouncementPublished(id, published) {
   const supabase = await createClient();
-  const { error: authError } = await requireAdmin(supabase);
-  if (authError) return { error: authError };
+  const { error: authError } = await requireRole(supabase, [ROLE.CHAIRMAN]);
+  if (authError) return { error: "You don't have permission to do this." };
 
   const { data: existing } = await supabase
     .from("announcements")
@@ -129,8 +111,8 @@ export async function setAnnouncementPublished(id, published) {
 
 export async function deleteAnnouncement(id) {
   const supabase = await createClient();
-  const { error: authError } = await requireAdmin(supabase);
-  if (authError) return { error: authError };
+  const { error: authError } = await requireRole(supabase, [ROLE.CHAIRMAN]);
+  if (authError) return { error: "You don't have permission to do this." };
 
   const { error } = await supabase.from("announcements").delete().eq("id", id);
 

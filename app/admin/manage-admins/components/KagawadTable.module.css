@@ -1,0 +1,195 @@
+.heading {
+  font-size: 1.05rem;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.emptyCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.emptyIcon {
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  background: var(--primary-light);
+  border-radius: 50%;
+}
+
+.emptyHeading {
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+
+.emptyText {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  max-width: 28rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.4rem;
+  animation: fadeInUp 400ms ease both;
+  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.row:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.rowMain {
+  min-width: 0;
+}
+
+.name {
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-top: 0.3rem;
+}
+
+.error {
+  font-size: 0.78rem;
+  color: var(--danger);
+  margin-top: 0.4rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.confirmText {
+  font-size: 0.82rem;
+  color: var(--text);
+  font-weight: 500;
+  margin-right: 0.25rem;
+  white-space: nowrap;
+}
+
+.toggleButton,
+.deleteButton,
+.deleteConfirmButton,
+.cancelButton {
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: 1px solid transparent;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.toggleButton {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.toggleButton:hover:not(:disabled) {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.deleteButton {
+  color: var(--danger);
+  background: var(--danger-light);
+}
+
+.deleteButton:hover:not(:disabled) {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.deleteConfirmButton {
+  color: #ffffff;
+  background: var(--danger);
+}
+
+.deleteConfirmButton:hover:not(:disabled) {
+  filter: brightness(0.88);
+}
+
+.cancelButton {
+  color: var(--text-muted);
+  background: var(--background);
+  border-color: var(--border);
+}
+
+.cancelButton:hover:not(:disabled) {
+  border-color: var(--text-muted);
+}
+
+.toggleButton:disabled,
+.deleteButton:disabled,
+.deleteConfirmButton:disabled,
+.cancelButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 640px) {
+  .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions > * {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

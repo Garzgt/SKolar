@@ -2,27 +2,9 @@
 
 import { connection } from "next/server";
 import { createClient } from "@/shared/lib/supabase/server";
+import { requireRole, ROLE } from "@/shared/lib/auth";
 import { PERIOD_STATUS } from "@/shared/lib/constants";
 import { periodSchema } from "./periodSchema";
-
-async function requireAdmin(supabase) {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { error: "You must be logged in." };
-
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .single();
-
-  if (profile?.role !== "super_admin") {
-    return { error: "You don't have permission to do this." };
-  }
-
-  return { user };
-}
 
 function todayIso() {
   return new Date().toISOString().slice(0, 10);
@@ -137,8 +119,8 @@ async function hasOverlappingPeriod(supabase, { openDate, closeDate, excludeId }
 
 export async function createPeriod(input) {
   const supabase = await createClient();
-  const { error: authError } = await requireAdmin(supabase);
-  if (authError) return { error: authError };
+  const { error: authError } = await requireRole(supabase, [ROLE.CHAIRMAN]);
+  if (authError) return { error: "You don't have permission to do this." };
 
   const parsed = periodSchema.safeParse(input);
   if (!parsed.success) {
@@ -168,8 +150,8 @@ export async function createPeriod(input) {
 
 export async function updatePeriod(id, input) {
   const supabase = await createClient();
-  const { error: authError } = await requireAdmin(supabase);
-  if (authError) return { error: authError };
+  const { error: authError } = await requireRole(supabase, [ROLE.CHAIRMAN]);
+  if (authError) return { error: "You don't have permission to do this." };
 
   const parsed = periodSchema.safeParse(input);
   if (!parsed.success) {
@@ -207,8 +189,8 @@ export async function updatePeriod(id, input) {
 // "this can't be undone".
 export async function getPeriodDeleteImpact(id) {
   const supabase = await createClient();
-  const { error: authError } = await requireAdmin(supabase);
-  if (authError) return { error: authError };
+  const { error: authError } = await requireRole(supabase, [ROLE.CHAIRMAN]);
+  if (authError) return { error: "You don't have permission to do this." };
 
   const { data: apps } = await supabase.from("applications").select("id").eq("period_id", id);
   const appIds = (apps ?? []).map((a) => a.id);
@@ -230,8 +212,8 @@ export async function getPeriodDeleteImpact(id) {
 
 export async function deletePeriod(id) {
   const supabase = await createClient();
-  const { error: authError } = await requireAdmin(supabase);
-  if (authError) return { error: authError };
+  const { error: authError } = await requireRole(supabase, [ROLE.CHAIRMAN]);
+  if (authError) return { error: "You don't have permission to do this." };
 
   const { error } = await supabase.from("application_periods").delete().eq("id", id);
 

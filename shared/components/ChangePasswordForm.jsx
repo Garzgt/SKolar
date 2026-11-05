@@ -6,11 +6,23 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { LockIcon } from "@/shared/components/Icons";
 import Button from "@/shared/components/Button";
 import PasswordStrengthMeter from "@/shared/components/PasswordStrengthMeter";
-import { changePasswordSchema } from "../services/profileSchema";
-import { changePassword } from "../services/profileService";
+import { changePasswordSchema } from "@/shared/lib/passwordRules";
 import styles from "./ChangePasswordForm.module.css";
 
-export default function ChangePasswordForm() {
+// Shared by every "change your password" form in the app - scholar profile,
+// Kagawad profile, Chairman settings, and the forced-first-login change
+// page all render this unchanged and just pass their own server action in.
+// `action` must re-verify currentPassword server-side before applying
+// newPassword (see profileService.js's changePassword for the reference
+// implementation) - this component only handles the form, not the reauth.
+export default function ChangePasswordForm({
+  action,
+  heading = "Change Password",
+  submitLabel = "Update Password",
+  submittingLabel = "Updating…",
+  successMessage = "Your password has been changed.",
+  onSuccess,
+}) {
   const [serverError, setServerError] = useState(null);
   const [saved, setSaved] = useState(false);
   const [showCurrent, setShowCurrent] = useState(false);
@@ -33,18 +45,19 @@ export default function ChangePasswordForm() {
   const onSubmit = async (values) => {
     setServerError(null);
     setSaved(false);
-    const result = await changePassword(values);
-    if (result.error) {
+    const result = await action(values);
+    if (result?.error) {
       setServerError(result.error);
       return;
     }
     setSaved(true);
     reset();
+    onSuccess?.();
   };
 
   return (
     <form className={styles.card} onSubmit={handleSubmit(onSubmit)} noValidate>
-      <h2 className={styles.cardHeading}>Change Password</h2>
+      <h2 className={styles.cardHeading}>{heading}</h2>
 
       <div className={styles.field}>
         <label className={styles.label} htmlFor="currentPassword">
@@ -129,13 +142,13 @@ export default function ChangePasswordForm() {
       )}
       {saved && !serverError && (
         <p className={styles.successMessage} role="status">
-          Your password has been changed.
+          {successMessage}
         </p>
       )}
 
       <div className={styles.actions}>
         <Button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Updating…" : "Update Password"}
+          {isSubmitting ? submittingLabel : submitLabel}
         </Button>
       </div>
     </form>

@@ -12,13 +12,13 @@ export default async function AdminLayout({ children }) {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("first_name")
+    .select("first_name, role")
     .eq("id", user.id)
     .single();
 
   return (
     <div className={styles.shell}>
-      <AdminSidebar name={profile?.first_name} />
+      <AdminSidebar name={profile?.first_name} role={profile?.role} />
       <main className={styles.content}>{children}</main>
     </div>
   );

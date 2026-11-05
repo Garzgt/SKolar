@@ -5,23 +5,10 @@ import { createClient } from "@/shared/lib/supabase/server";
 import { createAdminClient } from "@/shared/lib/supabase/admin";
 import { notifyUser, notifyStipendDisbursed } from "@/shared/services/notificationService";
 import { createPayout, getPayout, isSimulationMode } from "@/shared/services/payoutService";
+import { requireRole, ROLE } from "@/shared/lib/auth";
 import { PERIOD_STATUS } from "@/shared/lib/constants";
 
 const SIGNED_URL_TTL_SECONDS = 60 * 60;
-
-async function requireAdmin(supabase) {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { error: "You must be logged in." };
-
-  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).single();
-  if (profile?.role !== "super_admin") {
-    return { error: "You don't have permission to do this." };
-  }
-
-  return { user };
-}
 
 function applicantName(profile) {
   if (!profile) return "Unknown applicant";
@@ -219,8 +206,8 @@ export async function getDisbursementsForPeriod(periodId) {
 
 export async function disburseApplication({ applicationId, amount }) {
   const supabase = await createClient();
-  const { user, error: authError } = await requireAdmin(supabase);
-  if (authError) return { error: authError };
+  const { user, error: authError } = await requireRole(supabase, [ROLE.CHAIRMAN]);
+  if (authError) return { error: "You don't have permission to do this." };
 
   if (!(Number(amount) > 0)) {
     return { error: "Enter a valid amount." };

@@ -1,6 +1,4 @@
-import { z } from "zod";
 import { buildApplicationSchema } from "../../application/services/applicationSchema";
-import { passwordSchema } from "@/shared/lib/passwordRules";
 
 // Same fields, same rules as the application form's Personal + Guardian
 // steps - profiles.birthdate/sex/address/contact_no/guardian_* are shared
@@ -18,13 +16,7 @@ export const profileInfoSchema = buildApplicationSchema(false).pick({
   guardianContact: true,
 });
 
-export const changePasswordSchema = z
-  .object({
-    currentPassword: z.string().min(1, "Enter your current password"),
-    newPassword: passwordSchema,
-    confirmNewPassword: z.string(),
-  })
-  .refine((data) => data.newPassword === data.confirmNewPassword, {
-    message: "Passwords don't match",
-    path: ["confirmNewPassword"],
-  });
+// Re-exported from shared/lib/passwordRules.js, which every "change your
+// password" form in the app now shares (scholar profile, Kagawad profile,
+// Chairman settings, the forced-first-login change page).
+export { changePasswordSchema } from "@/shared/lib/passwordRules";

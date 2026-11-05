@@ -3,6 +3,8 @@
 import { connection } from "next/server";
 import { createClient } from "@/shared/lib/supabase/server";
 import { notifyUser } from "@/shared/services/notificationService";
+import { logAuditEvent } from "@/shared/services/auditLogService";
+import { requireRole, ROLE } from "@/shared/lib/auth";
 import { DOCUMENT_TYPES } from "@/shared/lib/constants";
 
 const APPLICATION_STATUSES = [
@@ -32,25 +34,6 @@ export async function getApplicationsList({ status } = {}) {
 
   const { data } = await query;
   return data ?? [];
-}
-
-async function requireAdmin(supabase) {
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { error: "You must be logged in." };
-
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("role")
-    .eq("id", user.id)
-    .single();
-
-  if (profile?.role !== "super_admin") {
-    return { error: "You don't have permission to do this." };
-  }
-
-  return { user };
 }
 
 export async function getApplicationDetail(id) {
@@ -88,8 +71,8 @@ export async function getApplicationDetail(id) {
 
 export async function verifyDocument({ documentId, status, adminNote }) {
   const supabase = await createClient();
-  const { error: authError } = await requireAdmin(supabase);
-  if (authError) return { error: authError };
+  const { user, error: authError } = await requireRole(supabase, [ROLE.CHAIRMAN, ROLE.KAGAWAD]);
+  if (authError) return { error: "You don't have permission to do this." };
 
   if (!DOCUMENT_STATUSES.includes(status)) {
     return { error: "Invalid document status." };
@@ -128,6 +111,14 @@ export async function verifyDocument({ documentId, status, adminNote }) {
           }
     );
   }
+
+  await logAuditEvent({
+    actorId: user.id,
+    action: "document.verify",
+    targetTable: "documents",
+    targetId: documentId,
+    details: { status, docType: docRow?.doc_type },
+  });
 
   return { error: null };
 }
@@ -173,8 +164,8 @@ function buildApplicationNotification(status, { remarks, interviewAt }) {
 
 export async function decideApplication({ applicationId, status, remarks, interviewAt }) {
   const supabase = await createClient();
-  const { error: authError } = await requireAdmin(supabase);
-  if (authError) return { error: authError };
+  const { user, error: authError } = await requireRole(supabase, [ROLE.CHAIRMAN, ROLE.KAGAWAD]);
+  if (authError) return { error: "You don't have permission to do this." };
 
   if (!APPLICATION_STATUSES.includes(status)) {
     return { error: "Invalid status." };
@@ -220,6 +211,14 @@ export async function decideApplication({ applicationId, status, remarks, interv
     });
     if (notif) await notifyUser(existingApp.user_id, notif);
   }
+
+  await logAuditEvent({
+    actorId: user.id,
+    action: "application.decide",
+    targetTable: "applications",
+    targetId: applicationId,
+    details: { status },
+  });
 
   return { error: null };
 }

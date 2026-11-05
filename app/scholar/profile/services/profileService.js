@@ -2,7 +2,8 @@
 
 import { connection } from "next/server";
 import { createClient } from "@/shared/lib/supabase/server";
-import { profileInfoSchema, changePasswordSchema } from "./profileSchema";
+import { changePassword as sharedChangePassword } from "@/shared/services/accountService";
+import { profileInfoSchema } from "./profileSchema";
 
 export async function getProfileData() {
   await connection();
@@ -58,34 +59,11 @@ export async function updateProfileInfo(values) {
   return { error: null };
 }
 
+// Promoted to shared/services/accountService.js, which every "change your
+// password" flow in the app now shares. Wrapped (not re-exported directly)
+// because a "use server" file's exports must each be an async function
+// declared in that file - a bare `export { x } from "..."` doesn't satisfy
+// that static shape even though the underlying function already is async.
 export async function changePassword(values) {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { error: "You must be logged in." };
-
-  const parsed = changePasswordSchema.safeParse(values);
-  if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Please check the form for errors." };
-  }
-
-  // Re-check the current password before allowing a change, so a logged-in
-  // session left open on a shared device can't be used to lock the real
-  // account owner out.
-  const { error: reauthError } = await supabase.auth.signInWithPassword({
-    email: user.email,
-    password: parsed.data.currentPassword,
-  });
-  if (reauthError) {
-    return { error: "Your current password is incorrect." };
-  }
-
-  const { error: updateError } = await supabase.auth.updateUser({ password: parsed.data.newPassword });
-  if (updateError) {
-    console.error("[profileService] Failed to update password:", updateError);
-    return { error: "Something went wrong changing your password. Please try again." };
-  }
-
-  return { error: null };
+  return sharedChangePassword(values);
 }

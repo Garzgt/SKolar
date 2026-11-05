@@ -11,28 +11,43 @@ import {
   CalendarIcon,
   WalletIcon,
   MegaphoneIcon,
+  UsersIcon,
+  ShieldIcon,
+  SettingsIcon,
+  UserIcon,
   LogOutIcon,
   MenuIcon,
   XIcon,
 } from "@/shared/components/Icons";
+import { ROLE, ROLE_LABEL } from "@/shared/lib/constants";
 import { logout } from "@/shared/services/authService";
 import styles from "./AdminSidebar.module.css";
 
-const LINKS = [
+const CHAIRMAN_LINKS = [
   { href: "/admin/dashboard", label: "Dashboard", Icon: HomeIcon },
   { href: "/admin/applications", label: "Applications", Icon: ClipboardCheckIcon },
   { href: "/admin/periods", label: "Periods", Icon: CalendarIcon },
   { href: "/admin/disbursements", label: "Disbursements", Icon: WalletIcon },
   { href: "/admin/announcements", label: "Announcements", Icon: MegaphoneIcon },
+  { href: "/admin/manage-admins", label: "Manage Admins", Icon: UsersIcon },
+  { href: "/admin/audit-log", label: "Audit Log", Icon: ShieldIcon },
+  { href: "/admin/settings", label: "Settings", Icon: SettingsIcon },
 ];
 
-export default function AdminSidebar({ name }) {
+const KAGAWAD_LINKS = [
+  { href: "/admin/dashboard", label: "Dashboard", Icon: HomeIcon },
+  { href: "/admin/applications", label: "Applications", Icon: ClipboardCheckIcon },
+  { href: "/admin/profile", label: "Profile", Icon: UserIcon },
+];
+
+export default function AdminSidebar({ name, role }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const links = role === ROLE.KAGAWAD ? KAGAWAD_LINKS : CHAIRMAN_LINKS;
 
   const nav = (
     <nav className={styles.nav}>
-      {LINKS.map(({ href, label, Icon }) => {
+      {links.map(({ href, label, Icon }) => {
         const active = pathname === href || pathname?.startsWith(`${href}/`);
         return (
           <Link
@@ -77,7 +92,7 @@ export default function AdminSidebar({ name }) {
           <ThemeToggle />
         </div>
 
-        <span className={styles.badge}>Super Admin</span>
+        <span className={styles.badge}>{ROLE_LABEL[role] ?? "Admin"}</span>
 
         {name && (
           <p className={styles.greeting}>

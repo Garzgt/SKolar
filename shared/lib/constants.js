@@ -1,3 +1,17 @@
+export const ROLE = {
+  CHAIRMAN: "super_admin",
+  KAGAWAD: "kagawad",
+  SCHOLAR: "applicant",
+};
+
+export const ADMIN_TIER_ROLES = [ROLE.CHAIRMAN, ROLE.KAGAWAD];
+
+export const ROLE_LABEL = {
+  [ROLE.CHAIRMAN]: "SK Chairman",
+  [ROLE.KAGAWAD]: "SK Kagawad",
+  [ROLE.SCHOLAR]: "Scholar",
+};
+
 export const PERIOD_STATUS = {
   OPEN: "open",
   UPCOMING: "upcoming",
@@ -105,6 +119,18 @@ export const DOCUMENT_STATUS_CONFIG = {
   uploaded: { tone: "warning", label: "Pending Review" },
   verified: { tone: "success", label: "Verified" },
   needs_reupload: { tone: "danger", label: "Needs Re-upload" },
+};
+
+// Human-readable labels for audit_logs.action strings. Falls back to the
+// raw action string on the Audit Log page if a new action is ever added
+// here without a label.
+export const AUDIT_ACTION_LABEL = {
+  "application.decide": "Decided an application",
+  "document.verify": "Reviewed a document",
+  "kagawad.invite": "Invited an SK Kagawad",
+  "kagawad.deactivate": "Deactivated an SK Kagawad",
+  "kagawad.reactivate": "Reactivated an SK Kagawad",
+  "settings.theme_color_update": "Changed the system theme color",
 };
 
 export const DISBURSEMENT_STATUS_CONFIG = {

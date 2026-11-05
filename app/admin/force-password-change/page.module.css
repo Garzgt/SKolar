@@ -1,0 +1,31 @@
+.wrap {
+  max-width: 28rem;
+  margin: 0 auto;
+  animation: fadeIn 400ms ease both;
+}
+
+.intro {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.heading {
+  font-size: 1.5rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.subtext {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

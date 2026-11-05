@@ -2,6 +2,7 @@
 
 import { cookies } from "next/headers";
 import { createClient } from "@/shared/lib/supabase/server";
+import { resolveHomeRoute } from "@/shared/lib/auth";
 import { loginSchema } from "./loginSchema";
 
 export async function loginUser(values) {
@@ -57,11 +58,9 @@ export async function loginUser(values) {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("role")
+    .select("role, must_change_password")
     .eq("id", data.user.id)
     .single();
 
-  const redirectTo = profile?.role === "super_admin" ? "/admin/dashboard" : "/scholar/dashboard";
-
-  return { error: null, redirectTo };
+  return { error: null, redirectTo: resolveHomeRoute(profile) };
 }
