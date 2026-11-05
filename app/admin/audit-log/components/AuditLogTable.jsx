@@ -7,7 +7,10 @@ function actorName(profile) {
   // null means the account was permanently deleted (audit_logs.actor_id is
   // ON DELETE SET NULL specifically so the log entry itself survives that).
   if (!profile) return "Deleted admin";
-  return [profile.first_name, profile.last_name].filter(Boolean).join(" ") || "Unnamed admin";
+  // No placeholder like "Unnamed admin" when a name just hasn't been set
+  // yet - the role badge (SK Chairman / SK Kagawad) already says who it
+  // was, so an empty name here would only ever read as noise.
+  return [profile.first_name, profile.last_name].filter(Boolean).join(" ") || null;
 }
 
 function formatTimestamp(iso) {
@@ -62,6 +65,7 @@ export default function AuditLogTable({ entries, hasMore }) {
       <div className={styles.list}>
         {entries.map((entry, index) => {
           const details = detailEntries(entry.details);
+          const name = actorName(entry.profiles);
           return (
             <div
               key={entry.id}
@@ -71,7 +75,7 @@ export default function AuditLogTable({ entries, hasMore }) {
               <div className={styles.rowTop}>
                 <div className={styles.rowMain}>
                   <p className={styles.actionLine}>
-                    <span className={styles.actor}>{actorName(entry.profiles)}</span>
+                    {name && <span className={styles.actor}>{name}</span>}
                     {entry.profiles?.role && (
                       <StatusBadge tone="neutral">
                         {ROLE_LABEL[entry.profiles.role] ?? entry.profiles.role}
