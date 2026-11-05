@@ -21,11 +21,24 @@
   margin-top: -0.6rem;
 }
 
+/* Fills the card's actual width instead of floating in a fixed narrow
+   column - on a wide desktop viewport all 4 fields sit in one compact row,
+   wrapping down to fewer columns only as the viewport narrows. */
+.fieldsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
 .field {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  max-width: 24rem;
 }
 
 .label {
@@ -49,7 +62,7 @@
 
 .input {
   width: 100%;
-  padding: 0.65rem 0.85rem 0.65rem 2.6rem;
+  padding: 0.65rem 0.85rem;
   font-size: 0.9rem;
   font-family: inherit;
   color: var(--text);
@@ -57,6 +70,10 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.inputWithIcon {
+  padding-left: 2.6rem;
 }
 
 .input:focus {
@@ -89,10 +106,6 @@
 @media (max-width: 640px) {
   .card {
     padding: 1.25rem;
-  }
-
-  .field {
-    max-width: none;
   }
 
   .actions > * {

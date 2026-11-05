@@ -33,22 +33,38 @@
   max-width: 28rem;
 }
 
+/* One bounded card that scrolls internally - so paging through log entries
+   scrolls this card, not the whole page. Header/stats/filters above it stay
+   put. */
+.listCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 0.5rem 1.1rem;
+  max-height: min(34rem, 65vh);
+  overflow-y: auto;
+  animation: fadeIn 300ms ease both;
+}
+
 .list {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
 }
 
 .row {
+  padding: 0.75rem 0;
+  animation: fadeInUp 350ms ease both;
+}
+
+.row:not(:last-child) {
+  border-bottom: 1px solid var(--border);
+}
+
+.rowTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 0.75rem 1.1rem;
-  animation: fadeInUp 350ms ease both;
 }
 
 .rowMain {
@@ -86,6 +102,39 @@
   flex-shrink: 0;
 }
 
+/* The logged details payload (what email was invited, which color was
+   picked, etc.) - capped and scrollable so a future action type with a
+   bigger details object can't stretch the whole row's height. */
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  max-height: 4.5rem;
+  overflow-y: auto;
+  margin: 0.55rem 0 0;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border);
+}
+
+.detailItem {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+}
+
+.detailKey {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.detailValue {
+  margin: 0;
+  color: var(--text);
+  font-family: ui-monospace, monospace;
+  word-break: break-all;
+}
+
 .moreNote {
   font-size: 0.8rem;
   color: var(--text-muted);
@@ -94,10 +143,19 @@
 }
 
 @media (max-width: 640px) {
-  .row {
+  .rowTop {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.3rem;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 

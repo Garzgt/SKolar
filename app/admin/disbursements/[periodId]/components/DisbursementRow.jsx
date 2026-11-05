@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import StatusBadge from "@/shared/components/StatusBadge";
-import { WalletIcon, AlertCircleIcon, XIcon } from "@/shared/components/Icons";
+import { WalletIcon, AlertCircleIcon, XIcon, DownloadIcon } from "@/shared/components/Icons";
 import { DISBURSEMENT_STATUS_CONFIG } from "@/shared/lib/constants";
 import { disburseApplication } from "../../services/adminDisbursementsService";
 import styles from "./DisbursementRow.module.css";
@@ -89,9 +89,15 @@ export default function DisbursementRow({ application, index, stipendAmount }) {
         </div>
 
         {status === "success" && application.disbursement && (
-          <p className={styles.successNote}>
-            {formatPeso(application.disbursement.amount)} sent on {formatDate(application.disbursement.released_at)}
-          </p>
+          <>
+            <p className={styles.successNote}>
+              {formatPeso(application.disbursement.amount)} sent on {formatDate(application.disbursement.released_at)}
+            </p>
+            <a href={`/api/receipts/${application.disbursement.id}`} className={styles.receiptLink}>
+              <DownloadIcon className={styles.receiptIcon} />
+              Download Receipt (PDF)
+            </a>
+          </>
         )}
 
         {status === "failed" && application.disbursement?.failure_reason && (

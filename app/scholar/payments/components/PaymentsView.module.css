@@ -141,6 +141,27 @@
   margin-top: 0.4rem;
 }
 
+.receiptLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-top: 0.6rem;
+  transition: color var(--transition-fast);
+}
+
+.receiptLink:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+.receiptIcon {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
 @media (max-width: 640px) {
   .titleRow {
     flex-direction: column;

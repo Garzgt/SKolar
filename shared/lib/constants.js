@@ -130,6 +130,7 @@ export const AUDIT_ACTION_LABEL = {
   "kagawad.invite": "Invited an SK Kagawad",
   "kagawad.deactivate": "Deactivated an SK Kagawad",
   "kagawad.reactivate": "Reactivated an SK Kagawad",
+  "kagawad.delete": "Deleted an SK Kagawad",
   "settings.theme_color_update": "Changed the system theme color",
 };
 

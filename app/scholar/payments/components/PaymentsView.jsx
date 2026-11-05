@@ -1,5 +1,5 @@
 import StatusBadge from "@/shared/components/StatusBadge";
-import { WalletIcon } from "@/shared/components/Icons";
+import { WalletIcon, DownloadIcon } from "@/shared/components/Icons";
 import { DISBURSEMENT_STATUS_CONFIG } from "@/shared/lib/constants";
 import styles from "./PaymentsView.module.css";
 
@@ -57,6 +57,15 @@ export default function PaymentsView({ applications }) {
                   <p className={styles.amount}>{formatPeso(app.application_periods?.stipend_amount ?? 0)} stipend</p>
                   {status === "success" && app.disbursement?.released_at && (
                     <p className={styles.note}>Sent on {formatDate(app.disbursement.released_at)}</p>
+                  )}
+                  {status === "success" && app.disbursement?.id && (
+                    <a
+                      href={`/api/receipts/${app.disbursement.id}`}
+                      className={styles.receiptLink}
+                    >
+                      <DownloadIcon className={styles.receiptIcon} />
+                      Download Receipt (PDF)
+                    </a>
                   )}
                   {status === "pending" && <p className={styles.note}>Your payout is being processed.</p>}
                   {status === "none" && <p className={styles.note}>Not yet disbursed by the SK office.</p>}

@@ -17,6 +17,14 @@ const APPLICATION_STATUSES = [
 const DOCUMENT_STATUSES = ["verified", "needs_reupload"];
 const SIGNED_URL_TTL_SECONDS = 60 * 60;
 
+// So the Chairman can tell, straight from the Audit Log, whose application
+// or document a Kagawad's decision was actually about - not just an opaque
+// row id.
+function applicantName(profile) {
+  if (!profile) return undefined;
+  return [profile.first_name, profile.last_name].filter(Boolean).join(" ") || undefined;
+}
+
 export async function getApplicationsList({ status } = {}) {
   await connection();
   const supabase = await createClient();
@@ -80,7 +88,7 @@ export async function verifyDocument({ documentId, status, adminNote }) {
 
   const { data: docRow } = await supabase
     .from("documents")
-    .select("doc_type, applications(user_id)")
+    .select("doc_type, applications(user_id, profiles(first_name, last_name))")
     .eq("id", documentId)
     .single();
 
@@ -117,7 +125,11 @@ export async function verifyDocument({ documentId, status, adminNote }) {
     action: "document.verify",
     targetTable: "documents",
     targetId: documentId,
-    details: { status, docType: docRow?.doc_type },
+    details: {
+      status,
+      docType: docRow?.doc_type,
+      applicant: applicantName(docRow?.applications?.profiles),
+    },
   });
 
   return { error: null };
@@ -173,7 +185,7 @@ export async function decideApplication({ applicationId, status, remarks, interv
 
   const { data: existingApp } = await supabase
     .from("applications")
-    .select("user_id")
+    .select("user_id, profiles(first_name, last_name)")
     .eq("id", applicationId)
     .single();
 
@@ -217,7 +229,7 @@ export async function decideApplication({ applicationId, status, remarks, interv
     action: "application.decide",
     targetTable: "applications",
     targetId: applicationId,
-    details: { status },
+    details: { status, applicant: applicantName(existingApp?.profiles) },
   });
 
   return { error: null };

@@ -22,7 +22,7 @@ export async function getMyPayments() {
   const appIds = applications.map((a) => a.id);
   const { data: disbursements } = await supabase
     .from("disbursements")
-    .select("application_id, amount, status, released_at, created_at")
+    .select("id, application_id, amount, status, released_at, created_at")
     .in("application_id", appIds)
     .order("created_at", { ascending: false });
 

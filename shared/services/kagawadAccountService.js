@@ -43,18 +43,23 @@ function generateTempPassword(length = 14) {
   return chars.join("");
 }
 
-const inviteEmailSchema = z.string().trim().email("Enter a valid email address");
+const inviteKagawadSchema = z.object({
+  firstName: z.string().trim().min(1, "Enter their first name"),
+  middleName: z.string().trim().optional(),
+  lastName: z.string().trim().min(1, "Enter their last name"),
+  email: z.string().trim().email("Enter a valid email address"),
+});
 
-export async function inviteKagawad(emailInput) {
+export async function inviteKagawad(values) {
   const supabase = await createClient();
   const { user, error: authError } = await requireRole(supabase, [ROLE.CHAIRMAN]);
   if (authError) return { error: "You don't have permission to do this." };
 
-  const parsed = inviteEmailSchema.safeParse(emailInput);
+  const parsed = inviteKagawadSchema.safeParse(values);
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Enter a valid email address." };
+    return { error: parsed.error.issues[0]?.message ?? "Please check the form for errors." };
   }
-  const email = parsed.data;
+  const { firstName, middleName, lastName, email } = parsed.data;
 
   const adminClient = createAdminClient();
 
@@ -72,7 +77,7 @@ export async function inviteKagawad(emailInput) {
     email,
     password: temporaryPassword,
     email_confirm: true,
-    user_metadata: {},
+    user_metadata: { first_name: firstName, middle_name: middleName || null, last_name: lastName },
   });
 
   if (error) {
@@ -84,12 +89,22 @@ export async function inviteKagawad(emailInput) {
 
   // The handle_new_user() trigger fires synchronously inside the same
   // transaction as createUser(), so the profiles row already exists here -
-  // no retry needed. Treated as fatal: if this fails, don't send the
-  // invite email, or the Chairman would hand out credentials to an account
-  // that's actually still a powerless "applicant".
+  // no retry needed. Names are set explicitly here too (not left to the
+  // trigger alone) so the Chairman immediately sees who this account
+  // belongs to on the Manage Admins list, instead of just an email until
+  // the Kagawad eventually fills out their own Profile page. Treated as
+  // fatal: if this fails, don't send the invite email, or the Chairman
+  // would hand out credentials to an account that's actually still a
+  // powerless "applicant".
   const { data: updated, error: updateError } = await adminClient
     .from("profiles")
-    .update({ role: ROLE.KAGAWAD, must_change_password: true })
+    .update({
+      role: ROLE.KAGAWAD,
+      must_change_password: true,
+      first_name: firstName,
+      middle_name: middleName || null,
+      last_name: lastName,
+    })
     .eq("id", newUserId)
     .select("role")
     .single();
@@ -116,7 +131,7 @@ export async function inviteKagawad(emailInput) {
     action: "kagawad.invite",
     targetTable: "profiles",
     targetId: newUserId,
-    details: { email },
+    details: { email, firstName, lastName },
   });
 
   return { error: null };
@@ -147,6 +162,40 @@ export async function setKagawadActive(userId, isActive) {
   return { error: null };
 }
 
+// Permanently removes the account (auth.users row, which cascades to
+// delete the profiles row per its own ON DELETE CASCADE). Their past audit
+// log entries are NOT touched or removed - 0013_audit_logs_actor_on_delete.sql
+// set audit_logs.actor_id to ON DELETE SET NULL specifically so this never
+// fails with a foreign-key error just because the Kagawad already reviewed
+// something, and never requires scrubbing the "tamper-proof" trail to make
+// the delete possible.
+export async function deleteKagawad(userId) {
+  const supabase = await createClient();
+  const { user, error: authError } = await requireRole(supabase, [ROLE.CHAIRMAN]);
+  if (authError) return { error: "You don't have permission to do this." };
+
+  const adminClient = createAdminClient();
+  const { data: targetUser } = await adminClient.auth.admin.getUserById(userId);
+  const email = targetUser?.user?.email ?? null;
+
+  const { error } = await adminClient.auth.admin.deleteUser(userId);
+
+  if (error) {
+    console.error("[kagawadAccountService] Failed to delete Kagawad account:", error);
+    return { error: "Something went wrong deleting this account. Please try again." };
+  }
+
+  await logAuditEvent({
+    actorId: user.id,
+    action: "kagawad.delete",
+    targetTable: "profiles",
+    targetId: userId,
+    details: { email },
+  });
+
+  return { error: null };
+}
+
 export async function getKagawadList() {
   await connection();
   const supabase = await createClient();
@@ -169,7 +218,12 @@ export async function getKagawadList() {
       const { data } = await adminClient.auth.admin.getUserById(profile.id);
       const bannedUntil = data?.user?.banned_until;
       const isActive = !bannedUntil || new Date(bannedUntil) <= new Date();
-      return { ...profile, email: data?.user?.email ?? null, isActive };
+      return {
+        ...profile,
+        email: data?.user?.email ?? null,
+        isActive,
+        lastSignInAt: data?.user?.last_sign_in_at ?? null,
+      };
     })
   );
 }
