@@ -42,14 +42,25 @@ export async function POST(request) {
     return Response.json({ received: true });
   }
 
-  await admin
+  // .eq("status", "pending") here (not just the JS check above) plus
+  // confirming a row actually changed is what makes this safe against the
+  // admin Disbursements list's own reconciliation poll resolving the same
+  // disbursement at nearly the same moment - whichever write loses this
+  // race affects 0 rows and skips notifying, instead of both notifying.
+  const { data: claimed } = await admin
     .from("disbursements")
     .update({
       status,
       failure_reason: status === "failed" ? payout?.failure_code || null : null,
       released_at: status === "success" ? new Date().toISOString() : null,
     })
-    .eq("id", disbursement.id);
+    .eq("id", disbursement.id)
+    .eq("status", "pending")
+    .select("id");
+
+  if (!claimed?.length) {
+    return Response.json({ received: true });
+  }
 
   const { data: application } = await admin
     .from("applications")

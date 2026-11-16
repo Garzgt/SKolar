@@ -49,7 +49,29 @@ async function reconcilePending(disbursement) {
     if (!disbursement.xendit_reference && isSimulationMode) {
       payload.xendit_reference = `mock_reconciled_${disbursement.id}`;
     }
-    await admin.from("disbursements").update(payload).eq("id", disbursement.id);
+
+    // Conditioned on status still being "pending" at the moment of the
+    // write (not just the check above, which only looked at a snapshot
+    // read) and confirmed via .select() that a row actually changed - the
+    // same "only one caller can win" guarantee disburseApplication()'s
+    // reservation insert relies on, applied here to the update side.
+    // Without it, two near-simultaneous callers resolving the same pending
+    // disbursement (two open admin tabs, or this reconciliation racing the
+    // Xendit webhook once that's deployed) could each see "still pending",
+    // each write the same result, and each notify the scholar - a real
+    // duplicate in-app notification + duplicate email, not just a harmless
+    // duplicate write.
+    const { data: claimed } = await admin
+      .from("disbursements")
+      .update(payload)
+      .eq("id", disbursement.id)
+      .eq("status", "pending")
+      .select("id");
+
+    if (!claimed?.length) {
+      // Someone else already resolved this row first - don't notify again.
+      return { ...disbursement, ...payload };
+    }
 
     if (result.status === "success" || result.status === "failed") {
       const { data: app } = await admin
